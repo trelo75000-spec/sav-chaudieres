@@ -2,6 +2,7 @@
   "name": "sav-chaudiere",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://trelo75000-spec.github.io/sav-chaudieres/",
   "description": "S.A.V Chaudière : application de dépannage pour chauffagistes",
   "type": "module",
   "scripts": {
@@ -13,6 +14,7 @@
     "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/archivo": "^6.0.3",
     "@fontsource-variable/inter": "^6.0.3",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "qrcode-generator": "^2.0.4"
   }
 }

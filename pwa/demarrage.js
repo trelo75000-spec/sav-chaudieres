@@ -24,6 +24,13 @@
       try { localStorage.setItem(CLE, v); } catch { return etat('Enregistrement impossible sur ce navigateur.'); }
       $('ia_key').value = ''; etat('Clé enregistrée.');
     };
+    const lien = $('pa_u').href, dit = t => { $('pa_m').textContent = t; };
+    $('pa_s').hidden = !navigator.share;
+    $('pa_s').onclick = async () => {
+      try { await navigator.share({ title: 'S.A.V Chaudière', text: 'Application de dépannage de chaudières', url: lien }); }
+      catch (e) { if (e.name !== 'AbortError') dit('Partage impossible ici : copiez le lien.'); }
+    };
+    $('pa_c').onclick = async () => { try { await navigator.clipboard.writeText(lien); dit('Lien copié.'); } catch { dit('Copie refusée : appuyez longuement sur le lien.'); } };
     $('ia_del').onclick = () => { try { localStorage.removeItem(CLE); } catch {} etat('Clé supprimée de ce téléphone.'); };
   });
 

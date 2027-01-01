@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { build as bundle } from 'esbuild';
+import qrcode from 'qrcode-generator';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -30,9 +31,17 @@ const js = data('{\n' + ORDRE.map(x => typeof x === 'string' ? source(x) : '{\n'
 new Function(js); // arrête le build sur une erreur de syntaxe
 
 const css = list('src/styles').map(f => read('src/styles/' + f)).join('\n');
+// Adresse partagée (package.json > homepage) et son QR code, dessiné ici pour marcher sans réseau
+const adresse = JSON.parse(read('package.json')).homepage;
+const qr = qrcode(0, 'M');
+qr.addData(adresse);
+qr.make();
+
 const page = read('src/index.html')
   .replace('/*@styles*/', () => css)
   .replace('<!--@views-->', () => VUES.map(v => read(`src/views/${v}.html`)).join('\n'))
+  .replaceAll('/*@adresse*/', adresse)
+  .replace('/*@qr*/', () => qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true }))
   .replace('/*@demarrage*/', () => read('pwa/demarrage.js'))
   .replace('/*@js*/', () => js);
 

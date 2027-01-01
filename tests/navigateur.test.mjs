@@ -78,3 +78,14 @@ test('assistant IA : sans clé, réponse en continu, clé refusée', opt, async 
   refus = true; await p.fill('#ai_q', 'encore'); await p.click('#ai_send');
   await p.waitForFunction(() => /Clé API refusée/.test(document.getElementById('ai_msg').textContent)); assert.deepEqual(p.erreurs, []);
 });
+
+test('partage : lien envoyé au téléphone, copie et QR code', opt, async () => {
+  const p = await ouvrir({ permissions: ['clipboard-read', 'clipboard-write'] });
+  await p.addInitScript(() => { navigator.share = async d => { window.partage = d; }; });
+  await p.goto(url + '#outils'); await p.reload();
+  const lien = 'https://trelo75000-spec.github.io/sav-chaudieres/';
+  await p.click('#pa_s'); assert.equal(await p.evaluate(() => window.partage.url), lien);
+  await p.click('#pa_c'); await p.waitForFunction(() => /copié/.test(document.getElementById('pa_m').textContent));
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), lien);
+  assert.ok(await p.locator('.qr svg').isVisible()); assert.deepEqual(p.erreurs, []);
+});
