@@ -22,6 +22,27 @@ test('recherche d\'un code et ouverture de toutes les rubriques sans erreur', op
   assert.deepEqual(p.erreurs, []);
 });
 
+test('pièce retrouvée avec une partie de sa référence', opt, async () => {
+  const p = await ouvrir(); p.setDefaultTimeout(5000); await p.evaluate(() => { location.hash = 'pieces'; });
+  const cherche = async q => { await p.fill('#pq', q); await p.waitForTimeout(300); return p.locator('#plist .r').allInnerTexts(); };
+  const milieu = await cherche('844'); // 3 chiffres au milieu de 0020084482
+  assert.ok(milieu.length && milieu.every(r => r.includes('844')));
+  assert.match((await cherche('084'))[0], /084/, 'les références passent avant les modèles');
+  assert.match(await p.innerText('#pcount'), /références contiennent « 084 »/);
+  assert.equal((await cherche('84-48'))[0].includes('8448'), true);
+  assert.equal(await p.innerText('#plist .r mark >> nth=0'), '8448');
+  assert.equal((await cherche('0020084482'))[0], '0020084482');
+  assert.ok((await cherche('électrode isotwin')).length);
+  // Même recherche dans la fiche d'un appareil
+  await p.evaluate(() => { location.hash = 'marque-sd'; });
+  await p.evaluate(() => { const b = [...document.querySelectorAll('[data-go^="app-v"]')][0]; b.click(); });
+  await p.click('[data-tab=pie]');
+  const r = (await p.innerText('#d_pl .r >> nth=0')).slice(3, 6);
+  await p.fill('#d_pq', r);
+  assert.equal(await p.innerText('#d_pl .r mark >> nth=0'), r);
+  assert.deepEqual(p.erreurs, []);
+});
+
 test('entretien en retard, attestation, échéance remise à jour', opt, async () => {
   const p = await ouvrir();
   await p.evaluate(h => localStorage.setItem('dc-cli', JSON.stringify([
