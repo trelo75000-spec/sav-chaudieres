@@ -1,0 +1,80 @@
+// Parcours complets dans Chromium. Ignorés si Playwright n'est pas installé.
+import test, { after, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { serveur } from '../scripts/serve.mjs';
+let pw; for (const d of [import.meta.url, '/']) try { pw ??= createRequire(d)('playwright'); } catch {}
+const opt = { skip: !pw && 'Playwright absent' };
+let nav, url;
+before(async () => { if (!pw) return; await new Promise(r => serveur.listen(0, r)); url = `http://localhost:${serveur.address().port}/`; nav = await pw.chromium.launch(); });
+after(async () => { await nav?.close(); serveur.close(); });
+const ouvrir = async (o = {}) => { const c = await nav.newContext({ viewport: { width: 390, height: 840 }, locale: 'fr-FR', ...o }); const p = await c.newPage(); p.erreurs = []; p.on('pageerror', e => p.erreurs.push(e.message)); await p.goto(url); return p; };
+const fr = j => { const d = new Date(); d.setDate(d.getDate() + j); return d.toLocaleDateString('fr-FR'); };
+
+test('recherche d\'un code et ouverture de toutes les rubriques sans erreur', opt, async () => {
+  const p = await ouvrir();
+  await p.fill('#e_q', 'F28'); await p.waitForSelector('#e_res details.code');
+  for (const v of ['codes', 'parc', 'outils', 'diag', 'ia', 'interv', 'entretiens', 'mesures', 'pac', 'calculs', 'normes', 'pieces', 'cours', 'procedures', 'methodes', 'notices', 'marque-elm']) {
+    await p.evaluate(h => { location.hash = h; }, v); await p.waitForTimeout(40);
+    const [w, n] = await p.evaluate(() => [document.documentElement.scrollWidth, document.querySelectorAll('[data-v]:not([hidden])').length]);
+    assert.ok(n, v + ' vide'); assert.ok(w <= 390, `${v} déborde : ${w}`);
+  }
+  assert.deepEqual(p.erreurs, []);
+});
+
+test('entretien en retard, attestation, échéance remise à jour', opt, async () => {
+  const p = await ouvrir();
+  await p.evaluate(h => localStorage.setItem('dc-cli', JSON.stringify([
+    { id: 'c1', nom: 'Client <b>A</b>', tel: '01 02 03 04 05', apps: [{ id: 'a1', marque: 'Saunier Duval', modele: 'Isotwin', loc: 'Cuisine', hist: [{ date: h, type: 'Entretien annuel' }] }] },
+    { id: 'c2', nom: 'Client B', apps: [{ id: 'a2', marque: 'Atlantic', modele: 'Alfea', hist: [] }] }])), fr(-400));
+  await p.goto(url + '#entretiens'); await p.reload();
+  assert.match(await p.innerText('#en_n'), /1\s*En retard/);
+  assert.match(await p.innerText('#en_l'), /Client <b>A<\/b>/);
+  await p.click('[data-a=a1] [data-en=att]');
+  assert.equal(await p.inputValue('#a_last'), fr(-400)); assert.equal(await p.inputValue('#a_loc'), 'Cuisine');
+  await p.selectOption('#a_cli', 'c2');
+  assert.equal(await p.inputValue('#a_last'), '', 'la date du client précédent ne doit pas rester');
+  await p.selectOption('#a_cli', 'c1'); await p.click('#a_save');
+  await p.evaluate(() => { location.hash = 'entretiens'; });
+  await p.waitForFunction(() => /1\s*À jour/.test(document.getElementById('en_n').innerText));
+  await p.click('[data-a=a2] summary'); const d = new Date(); d.setDate(d.getDate() + 5);
+  await p.fill('[data-a=a2] [data-k=rdv]', d.toISOString().slice(0, 10));
+  assert.match(await p.innerText('#en_n'), /1\s*Rendez-vous pris/);
+  const [f] = await Promise.all([p.waitForEvent('download'), p.click('#en_ics')]); assert.equal(f.suggestedFilename(), 'entretiens.ics');
+  assert.deepEqual(p.erreurs, []);
+});
+
+test('mesures : code ouvert dans les fiches, relevé reporté au rapport', opt, async () => {
+  const p = await ouvrir(); await p.evaluate(() => { location.hash = 'mesures'; });
+  await p.fill('#me_raw', 'bai FlowTemp = 38.5;ok\nbai WaterPressure = 0.4;ok\nbai currenterror = 22;-'); await p.click('#me_go');
+  assert.match(await p.innerText('#me_a'), /Code F\.22/);
+  await p.click('#me_rap'); assert.equal(await p.inputValue('#r_peau'), '0.4'); assert.equal(await p.inputValue('#r_code'), 'F.22');
+  await p.evaluate(() => { location.hash = 'mesures'; }); await p.click('[data-mc]');
+  assert.match(await p.innerText('#list'), /F\.22/); assert.deepEqual(p.erreurs, []);
+});
+
+test('hors ligne après une première visite', opt, async () => {
+  const p = await ouvrir(); await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.context().setOffline(true); await p.reload();
+  await p.fill('#e_q', 'EA'); await p.waitForSelector('#e_res details.code'); assert.deepEqual(p.erreurs, []);
+});
+
+test('assistant IA : sans clé, réponse en continu, clé refusée', opt, async () => {
+  const p = await ouvrir({ serviceWorkers: 'block' }); await p.evaluate(() => { location.hash = 'ia'; });
+  await p.fill('#ai_q', 'F.28 au démarrage'); await p.click('#ai_send');
+  await p.waitForFunction(() => /clé API/.test(document.getElementById('ai_msg').textContent));
+  let corps, refus = false; const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  await p.route('https://api.anthropic.com/**', r => {
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 200, headers: cors });
+    if (refus) return r.fulfill({ status: 401, headers: cors, contentType: 'application/json', body: '{"type":"error","error":{"type":"authentication_error","message":"invalid"}}' });
+    corps = r.request().postDataJSON();
+    const ev = [{ type: 'message_start', message: { id: 'm', type: 'message', role: 'assistant', model: corps.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } } }, { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } }, { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Contrôler ' } }, { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'le gaz.' } }, { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage: { output_tokens: 5 } }, { type: 'message_stop' }];
+    return r.fulfill({ status: 200, headers: cors, contentType: 'text/event-stream', body: ev.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join('') });
+  });
+  await p.fill('#ia_key', 'sk-ant-essai-0123456789'); await p.click('#ia_save');
+  await p.fill('#ai_q', 'F.28 au démarrage'); await p.click('#ai_send');
+  await p.waitForFunction(() => /Contrôler le gaz\./.test(document.getElementById('chat').lastChild.textContent));
+  assert.match(JSON.stringify(corps.messages), /Allumage infructueux/, 'les fiches de l\'application accompagnent la question');
+  refus = true; await p.fill('#ai_q', 'encore'); await p.click('#ai_send');
+  await p.waitForFunction(() => /Clé API refusée/.test(document.getElementById('ai_msg').textContent)); assert.deepEqual(p.erreurs, []);
+});

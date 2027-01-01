@@ -35,3 +35,5 @@ let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>render
 document.getElementById('qx').addEventListener('click',()=>{q.value='';render();q.focus()});
 render();
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows.map(x=>({Marque:B[x.b],Gamme:G[x.y],Favori:fav.has(x.id)?'oui':'',Code:x.c,Signification:x.t,Type:gl[x.g],Cause:x.k,Causes:x.p,Méthode:x.s.join(' / '),Attention:x.w}))));
+// Ouvre la rubrique Codes sur une fiche précise
+X.openCode=(b,c)=>{X.go('codes');brand=fb.value=b;typ=ft.value='all';gam=fg.value='all';favOnly=false;fv.setAttribute('aria-pressed',false);q.value=c;render();const d=list.querySelector('details');if(d)d.open=true};

@@ -1,7 +1,7 @@
 /* ---------- Clients ---------- */
 let CL=store.get('dc-cli',[]);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const saveCL=()=>{if(!store.set('dc-cli',CL)){$('c_msg').textContent='Mémoire pleine : faites une sauvegarde puis supprimez d\'anciens clients.'}refreshSelects()};
+const saveCL=()=>{if(!store.set('dc-cli',CL)){$('c_msg').textContent='Mémoire pleine : faites une sauvegarde puis supprimez d\'anciens clients.'}refreshSelects();X.onCli?.()};
 const appLabel=a=>[a.marque,a.modele,a.serie?'n° '+a.serie:''].filter(Boolean).join(' ')||'Appareil';
 function fillCli(sel,keep){const v=keep??sel.value;sel.innerHTML='<option value="">— Sans fiche client —</option>'+CL.map(c=>`<option value="${c.id}">${esc(c.nom)}${c.ville?' · '+esc(c.ville):''}</option>`).join('');sel.value=CL.some(c=>c.id===v)?v:''}
 function fillApp(cliSel,appSel){const c=CL.find(x=>x.id===cliSel.value);const v=appSel.value;appSel.innerHTML='<option value="">—</option>'+(c?c.apps.map(a=>`<option value="${a.id}">${esc(appLabel(a))}</option>`).join(''):'');if(c&&c.apps.some(a=>a.id===v))appSel.value=v;else if(c&&c.apps.length===1)appSel.value=c.apps[0].id}

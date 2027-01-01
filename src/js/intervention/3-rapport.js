@@ -1,5 +1,5 @@
 /* ---------- Rapport ---------- */
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>isoDate(new Date());
 $('r_date').value=today();$('a_date').value=today();
 let photos=[];
 async function toJpeg(file,max=1280){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return{d:c.toDataURL('image/jpeg',0.75),w:c.width,h:c.height}}finally{URL.revokeObjectURL(url)}}

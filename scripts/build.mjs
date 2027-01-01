@@ -14,14 +14,14 @@ const list = d => fs.readdirSync(path.join(root, d)).sort();
 // { bloc: [...] } isole un groupe dont les noms ($, esc, D...) se répètent ailleurs.
 const ORDRE = [
   'codes', 'guides/calculs-combustion', 'guides/normes', 'guides/assistant-ia', 'guides/fiches-mesure', 'guides/notices',
-  { bloc: ['terrain', 'intervention'] },
+  { bloc: ['terrain', 'intervention', 'suivi'] },
   { bloc: ['cours'] },
   { bloc: ['pieces'] },
   'documents',
   { bloc: ['appareils'] },
 ];
 const VUES = ['barre', 'accueil', 'liste', 'appareil', 'parc', 'outils', 'codes', 'codes-recherche', 'codes-2', 'ia', 'normes',
-  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'pac', 'pieces', 'cours', 'pied', 'onglets'];
+  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'entretiens', 'mesures', 'pac', 'pieces', 'cours', 'pied', 'onglets'];
 
 const files = n => fs.existsSync(path.join(root, 'src/js', n + '.js')) ? [n + '.js'] : list('src/js/' + n).map(f => n + '/' + f);
 const source = n => files(n).map(f => `/* ==== ${f} ==== */\n` + read('src/js/' + f)).join('\n');
@@ -33,6 +33,7 @@ const css = list('src/styles').map(f => read('src/styles/' + f)).join('\n');
 const page = read('src/index.html')
   .replace('/*@styles*/', () => css)
   .replace('<!--@views-->', () => VUES.map(v => read(`src/views/${v}.html`)).join('\n'))
+  .replace('/*@demarrage*/', () => read('pwa/demarrage.js'))
   .replace('/*@js*/', () => js);
 
 // <!--pwa--> … <!--/pwa--> : seulement dans l'application installable ; <!--claude--> : seulement sur claude.ai

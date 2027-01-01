@@ -1,0 +1,11 @@
+<section class="band" id="mesures" data-v="mesures" hidden><div class="in">
+<h2>Mesures de la chaudière</h2>
+<p style="max-width:70ch;color:var(--mut)">Collez la réponse d'une passerelle branchée sur la chaudière : JSON d'EMS-ESP (elm leblanc, Bosch) ou lignes « nom = valeur » d'ebusd (Saunier Duval). Le format n'a pas encore été essayé sur une vraie chaudière.</p>
+<div class="sheet calc"><label>Données de la passerelle<textarea id="me_raw" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+<div><button type="button" class="btn pri" id="me_go">Lire les données</button><button type="button" class="btn" id="me_x">Effacer</button><label class="filebtn" style="margin-top:10px">Choisir un fichier<input id="me_f" type="file" accept=".json,.txt,.log"></label></div>
+<div><button type="button" class="btn" id="me_e">Exemple elm leblanc</button><button type="button" class="btn" id="me_s">Exemple Saunier Duval</button></div>
+<p class="note" id="me_m" role="status" style="margin:0"></p></div>
+<div class="kp" id="me_v" style="margin-top:14px"></div>
+<button type="button" class="btn pri" id="me_rap" hidden>Reporter dans le rapport</button>
+<div id="me_a"></div>
+</div></section>

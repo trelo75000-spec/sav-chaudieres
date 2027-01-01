@@ -1,0 +1,6 @@
+/* ===== Entretiens, mesures, réglages IA ===== */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}
+.kp div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.kp b{display:block;font:800 26px/1.1 Archivo,system-ui,sans-serif;color:var(--ink)}
+.kp:empty{display:none}
+.sheet input[type=date],.sheet input[type=password],.sheet input[type=number]{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);width:100%}
