@@ -68,7 +68,7 @@ table,.tb{font-size:14px}th,.tb th{font-size:12px;text-transform:uppercase;lette
 .steps div::before{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
 .brand{border-top:0;position:relative;overflow:hidden}.brand::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),#6f9bff)}
 .big{color:var(--flame)}
-.pc .r{color:var(--blue)}
+.pc .r{color:var(--blue)}.pc .r mark{background:#ffe08a;color:#1b1b1b;border-radius:3px}
 .cprog{height:6px}.cprog span{background:linear-gradient(90deg,var(--ok),#4ad18c)}
 .cbody .fx{background:var(--soft)}
 .chat .u{background:var(--blue);border-radius:16px 16px 4px 16px}
