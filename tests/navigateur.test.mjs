@@ -2,6 +2,7 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { serveur } from '../scripts/serve.mjs';
 let pw; for (const d of [import.meta.url, '/']) try { pw ??= createRequire(d)('playwright'); } catch {}
 const opt = { skip: !pw && 'Playwright absent' };
@@ -114,4 +115,25 @@ test('partage : lien envoyé au téléphone, copie et QR code', opt, async () =>
   await p.click('#pa_c'); await p.waitForFunction(() => /copié/.test(document.getElementById('pa_m').textContent));
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), lien);
   assert.ok(await p.locator('.qr svg').isVisible()); assert.deepEqual(p.erreurs, []);
+});
+
+test('modèles ajoutés : identifiants uniques, recherche par nom et référence, fiche', opt, async () => {
+  const p = await ouvrir();
+  const { gammes, modeles } = JSON.parse(readFileSync(new URL('../src/data/modeles-complement.json', import.meta.url)));
+  // Chaque modèle de la liste a sa propre fiche, et toutes les fiches s'ouvrent
+  const r = await p.evaluate(() => { const D = Object.values(window.__X.t.DEV); return { n: D.filter(d => d.kind === 'n').length, sans: D.filter(d => !d.h || !d.cp).length }; });
+  assert.deepEqual(r, { n: gammes.length + modeles.length, sans: 0 });
+  // Une génération ne prend pas les codes d'une autre
+  assert.equal(await p.evaluate(() => Object.values(window.__X.t.DEV).filter(d => d.kind === 'n' && /^(Perfinox|Effinox) (Condens|\d{2,4} )/.test(d.n) && window.__X.t.codesOf(d).length).length), 0);
+  await p.fill('#e_q', 'ftxm35r'); await p.waitForSelector('#e_res [data-go^="app-"]');
+  await p.click('#e_res [data-go^="app-"]'); await p.click('[data-tab=vue]');
+  assert.match(await p.getAttribute('#d_c a.lk', 'href'), /nomenclature\.php\?index=\d+/);
+  await p.click('[data-tab=code]'); assert.match(await p.innerText('#d_c'), /Pas de liste de codes vérifiée/);
+  for (const t of ['diag', 'not', 'pie', 'son', 'reg', 'ent']) await p.click(`[data-tab=${t}]`);
+  await p.evaluate(() => { location.hash = 'accueil'; }); await p.click('[data-ref]:visible');
+  await p.fill('#ref_q', '0010031695'); await p.waitForSelector('#ref_r [data-go]');
+  assert.match(await p.innerText('#ref_r'), /GeniaAir Max HA 8-6/);
+  for (const m of ['th', 'dk', 'at', 'bosch']) { await p.evaluate(h => { location.hash = h; }, 'marque-' + m); await p.waitForFunction(() => /Autres modèles/.test(document.getElementById('l_l').textContent)); }
+  await p.evaluate(() => { location.hash = 'type-cb'; }); await p.fill('#l_q', 'opalia'); await p.waitForFunction(() => /Opalia/.test(document.getElementById('l_l').textContent));
+  assert.deepEqual(p.erreurs, []);
 });

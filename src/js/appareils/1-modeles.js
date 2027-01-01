@@ -4,7 +4,7 @@ const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</sv
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const pl=(n,s)=>n.toLocaleString('fr-FR')+' '+s+(n>1?'s':'');
 const BR={...B,th:'Thermor',dk:'Daikin'};
-const TY={c:'Chaudière à condensation',o:'Chaudière cheminée, VMC ou ancienne',v:'Chaudière',pac:'Pompe à chaleur',clim:'Climatisation',cet:'Chauffe-eau thermodynamique'};
+const TY={c:'Chaudière à condensation',o:'Chaudière cheminée, VMC ou ancienne',v:'Chaudière',pac:'Pompe à chaleur',clim:'Climatisation',cet:'Chauffe-eau thermodynamique',cb:'Chauffe-eau et chauffe-bain'};
 const {MODELS,PD,PACC,REFS,mountTree,TREES_GAZ,TREES_PAC}=X;
 
 /* Codes propres à chaque gamme : sources d'origine des fiches (src) et mots du champ « cas » */
@@ -54,7 +54,12 @@ PD.models.forEach((m,i)=>{const b=m[0]==='elm'&&/^GC\d/.test(m[1])?'bosch':m[0],
  let id='app-v'+m[2],k=0;while(DEV[id])id='app-v'+m[2]+'-'+(++k);
  const d={id,kind:'v',b,n:m[1].replace(/\s*@\s*(\S+)\s*>\s*(\S+)/,' (n° $1 à $2)').replace(/\s*@\s*(\S+)\s*>\s*$/,' (à partir du n° $1)').replace(/\s*@\s*(\S+)\s*-?\s*$/,' (n° $1)'),y:g?g.y:'v',pi:i,nom:m[2],g};DEV[d.id]=d;V0.push(d);if(g)g.vers.push(d)});
 {const seen={};PACC.forEach(r=>{const k=r[6]+'|'+r[0]+'|'+r[1];if(!seen[k]){const d=seen[k]={id:'app-p'+P0.length,kind:'p',b:r[0],n:r[1],y:r[6],codes:[]};DEV[d.id]=d;P0.push(d)}seen[k].codes.push(r)})}
-Object.values(DEV).forEach(d=>d.h=plain(BR[d.b]+' '+d.n+' '+(d.m?d.m[5]:'')+' '+TY[d.y]));
+/* Modèles sans liste de pièces : nom, références et lien vers la vue éclatée ou la page du fabricant.
+   Pas de rattachement par le nom chez Atlantic : Perfinox et Effinox Condens ne sont pas des Perfinox 2 et Effinox 2. */
+const N0=[],CPL=__DATA__("modeles-complement");
+CPL.gammes.forEach(([b,y,n,u])=>{const d={id:'app-o'+plain(b+n).replace(/\+/g,'plus').replace(/[^a-z0-9]/g,''),kind:'n',b,y,n,u,ids:[],rf:[]};DEV[d.id]=d;N0.push(d)});
+CPL.modeles.forEach(([b,y,n,ids,rf])=>{const p=plain(n),g=b==='sd'&&/^(c|o|v)$/.test(y)&&G0.find(d=>d.b===b&&d.r&&d.r[3].test(p)),d={id:'app-v'+ids[0],kind:'n',b,y:g?g.y:y,n,ids,rf,g:g||undefined};DEV[d.id]=d;N0.push(d)});
+Object.values(DEV).forEach(d=>d.h=plain(BR[d.b]+' '+d.n+' '+(d.m?d.m[5]:'')+' '+(d.rf?d.rf.join(' '):'')+' '+TY[d.y]));
 /* Versions rattachées une par une à leur famille de codes : [marque, nom de version, filtre, niveau, d'où vient la liste]
    n = notice de ce modèle ou de sa série ; g = même génération d'électronique, déduit ; s = pas d'afficheur, voyants seulement */
 const has=(...a)=>x=>a.includes(x.k),basN=/^F\.(0[0-3]|1[0-3]|2[0246-9]|23|33|36|49|6[1-5]|70|75|81|86)/,u=(...f)=>x=>f.some(g=>g(x));
@@ -114,11 +119,11 @@ const FAM=[
  ['fr',/ 2000$|^prestige 30 2000|^(hydromotrix|prestige) tradition/,src('frS'),'g','Modèles des années 2000 : même tableau à voyants que les versions à satellite'],
  ['fr',/^bicerame/,src('frS'),'s','Notice Hydromotrix, Hydroconfort, Bicérame, Prestige à satellite'],
  ['at',/^tweetie/,src('atT'),'n','Notice Tweetie'],
- ['at',/^(naema (20|duo 30|micro 25)|naia (12|duo 35))/,at2,'g','1re génération : affichage « E » suivi du numéro, mêmes numéros que Naema 2 et Naia 2']];
+ ['at',/^(naema (20|duo 30|micro (25|30|35))|naia (12|duo 3[05]|micro (25|30|35)))/,at2,'g','1re génération : affichage « E » suivi du numéro, mêmes numéros que Naema 2 et Naia 2']];
 /* Pourquoi rien n'est rattaché : dit clairement ce qu'on sait */
 const NOF=[['fr',/^(?!utm|.*classic)/,'Chaudière d\'avant 2000, à voyants vert et rouge : pas de code à lire.'],['bosch',/^fbo/,'Chaudière au sol fioul : lire d\'abord le voyant du coffret du brûleur.'],['bosch',/^coffret/,'Accessoire de commande, pas une chaudière.'],['sd',/^module harmony/,'Accessoire, pas une chaudière.'],['elm',/^hestea|^cocineo|^elitis/,'Aucune notice de dépannage trouvée pour cet appareil.'],['sd',/^sd \d/,'Modèle d\'avant 1993 : aucune notice avec des codes trouvée.'],['at',/^idra/,'Les fiches « Idra 3224 V / SV et 3228 SV » sont les plus proches, sans confirmation pour cette version.']];
-V0.forEach(d=>{const n=plain(d.n).replace(/ ?@.*| \(.*| - 77\d+.*| (apres|avant) \d.*| de 19\d\d.*/,'').trim(),f=FAM.find(f=>f[0]===d.b&&f[1].test(n));
+[...V0,...N0.filter(d=>/^[cov]$/.test(d.y))].forEach(d=>{const n=plain(d.n).replace(/ ?@.*| \(.*| - 77\d+.*| (apres|avant) \d.*| de 19\d\d.*/,'').trim(),f=FAM.find(f=>f[0]===d.b&&f[1].test(n));
  if(f&&(!d.g||/^(themaclassic|themaplus) [cf] 25 e|visio|evolution|^nglm2[34][ -][12678]/.test(n)))d.f=f;else if(!d.g){const w=NOF.find(f=>f[0]===d.b&&f[1].test(n));if(w)d.w=w[2]}});
-const ALL=[...G0,...P0,...V0];
-const codesOf=d=>d.kind==='p'?d.codes:d.f?(d.f[2]?rows.filter(x=>x.b===d.b&&d.f[2](x)):[]):d.kind==='g'?(d.r?rows.filter(x=>x.b===d.b&&d.r[2](x)):[]):d.g?codesOf(d.g):rows.filter(x=>x.b===d.b&&x.m==='d');
+const ALL=[...G0,...P0,...V0,...N0];
+const codesOf=d=>d.kind==='p'?d.codes:d.f?(d.f[2]?rows.filter(x=>x.b===d.b&&d.f[2](x)):[]):d.kind==='g'?(d.r?rows.filter(x=>x.b===d.b&&d.r[2](x)):[]):d.g?codesOf(d.g):d.kind==='n'?[]:rows.filter(x=>x.b===d.b&&x.m==='d');
 const partsOf=d=>{const s=new Set((d.kind==='v'?[d]:d.vers||[]).map(v=>v.pi));return s.size?PD.parts.filter(p=>p[3].some(i=>s.has(i))):[]};

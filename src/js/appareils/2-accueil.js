@@ -2,7 +2,7 @@
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let parc=get('dc-parc'),vus=get('dc-vus');
 
-const sub=d=>BR[d.b]+' · '+(d.kind==='g'?[pl(codesOf(d).length,'code'),pl(d.m[3].length,'notice'),d.vers.length?pl(d.vers.length,'version'):''].filter(Boolean).join(' · '):d.kind==='p'?TY[d.y]+' · '+pl(d.codes.length,'code'):(d.f?(d.f[3]==='s'?'voyants, sans code':pl(codesOf(d).length,'code')):d.g?'gamme '+d.g.n:'vue éclatée et pièces')+(DOCV[d.id]?' · '+pl(DOCV[d.id].length,'document'):''));
+const sub=d=>BR[d.b]+' · '+(d.kind==='g'?[pl(codesOf(d).length,'code'),pl(d.m[3].length,'notice'),d.vers.length?pl(d.vers.length,'version'):''].filter(Boolean).join(' · '):d.kind==='p'?TY[d.y]+' · '+pl(d.codes.length,'code'):(d.f?(d.f[3]==='s'?'voyants, sans code':pl(codesOf(d).length,'code')):d.g?'gamme '+d.g.n:d.kind==='n'?TY[d.y]+(d.u?' · page du fabricant':' · vue éclatée')+(d.rf.length?' · réf. '+d.rf.slice(0,2).join(', '):''):'vue éclatée et pièces')+(DOCV[d.id]?' · '+pl(DOCV[d.id].length,'document'):''));
 const btn=d=>`<button type="button" data-go="${d.id}">${esc(d.n)}<small>${esc(sub(d))}</small></button>`;
 const dl=a=>`<div class="dl">${a.map(btn).join('')}</div>`;
 
@@ -18,8 +18,8 @@ function findCodes(L,q){const t=norm(q);if(!t)return L;const z=zero(t),w=plain(q
 
 /* Accueil */
 const nb=b=>ALL.filter(d=>d.b===b&&d.kind!=='g').length;
-el('e_mar').innerHTML=['sd','elm','bosch','fr','at','th','dk'].map(b=>`<button type="button" class="bt" data-go="marque-${b}">${BR[b]}<small>${pl(nb(b),b==='th'||b==='dk'?'gamme':'modèle')}</small></button>`).join('');
-const TYP=[['c','fl','Condensation'],['o','fl','Cheminée, VMC, anciennes'],['pac','pac','Pompes à chaleur'],['clim','cl','Climatisation'],['cet','ce','Chauffe-eau thermo']];
+el('e_mar').innerHTML=['sd','elm','bosch','fr','at','th','dk'].map(b=>`<button type="button" class="bt" data-go="marque-${b}">${BR[b]}<small>${pl(nb(b),'modèle')}</small></button>`).join('');
+const TYP=[['c','fl','Condensation'],['o','fl','Cheminée, VMC, anciennes'],['pac','pac','Pompes à chaleur'],['clim','cl','Climatisation'],['cet','ce','Chauffe-eau thermo'],['cb','fl','Chauffe-bains gaz']];
 el('e_typ').innerHTML=TYP.map(([k,i,n])=>`<button type="button" class="bt" data-go="type-${k}">${ic(i)}<span>${n}</span></button>`).join('');
 const OUT=[['Dépanner',[['codes','code','Tous les codes défauts','Recherche par marque, gamme et type'],['diag','diag','Diagnostic pas à pas','Par symptôme, avec les valeurs repères'],['ia','ia','Assistant IA','Panne, photos et conformité'],['pac','pac','PAC, clim, hybrides','Codes, diagnostic, mise en service'],['mesures','mes','Mesures passerelle','EMS-ESP et ebusd'],['methodes','met','Méthodes et mesures','Combustion, ionisation, pressions']]],
 ['Documents et pièces',[['notices','not','Notices et vues éclatées','Classées par modèle'],['pieces','pie','Correspondance des pièces','Par référence, pièce ou chaudière'],['normes','nor','Normes gaz','Les textes et leurs points clés']]],

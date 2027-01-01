@@ -1,11 +1,11 @@
 /* Référence écrite à la main : même résultat que la photo de plaque, et marche hors ligne */
 const cp=s=>plain(s).replace(/[^a-z0-9]/g,''),cut=s=>plain(s).match(/[a-z]+|\d+/g)||[];
-V0.concat(G0,P0).forEach(d=>d.cp=cp(d.n));
+V0.concat(G0,P0,N0).forEach(d=>d.cp=cp(d.n));
 const serie=s=>{const y=+s.slice(0,2);return(y>=70?1900+y:2000+y)*1e5+ +s.slice(2,7)};
 function inSerie(d,q){let m;if(d.b==='fr'&&q.length>=7&&q.length<=9){const x=serie(q);if((m=/n° (\d{7})\d* à (\d{7})/.exec(d.n)))return x>=serie(m[1])&&x<=serie(m[2]);if((m=/à partir du n° (\d{7})/.exec(d.n)))return x>=serie(m[1])}
  if(d.b==='sd'&&/^(0[1-9]|1\d)\d{8}$/.test(q)){const n=plain(d.n),x=+q;if((m=/de (0\d{9}) a (0\d{9})/.exec(n)))return x>=+m[1]&&x<=+m[2];if((m=/avant (0\d{9})/.exec(n)))return x<+m[1];if((m=/apres (0\d{9})/.exec(n)))return x>=+m[1]}return false}
 function findRef(q,b){const L=ALL.filter(d=>!b||d.b===b),c=cp(q);if(c.length<2)return{L:[]};
- let R=L.filter(d=>d.cp.includes(c)).sort((x,y)=>(y.cp===c)-(x.cp===c)||y.cp.startsWith(c)-x.cp.startsWith(c)||x.cp.length-y.cp.length);if(R.length)return{L:R,t:'Modèles trouvés'};
+ let R=L.filter(d=>d.cp.includes(c)||c.length>4&&d.rf&&d.rf.some(r=>r.toLowerCase().startsWith(c))).sort((x,y)=>(y.cp===c)-(x.cp===c)||y.cp.startsWith(c)-x.cp.startsWith(c)||x.cp.length-y.cp.length);if(R.length)return{L:R,t:'Modèles trouvés'};
  if(/^\d{7,10}$/.test(c)){R=L.filter(d=>inSerie(d,c));if(R.length)return{L:R,t:'Modèles dont les numéros de série correspondent'}}
  const w=cut(q);R=L.filter(d=>{const h=cut(BR[d.b]+' '+d.n);return w.every(k=>h.some(x=>/\d/.test(k)?x===k:x.startsWith(k)))});if(R.length)return{L:R.sort((x,y)=>x.n.length-y.n.length),t:'Modèles trouvés'};
  // rien d'exact : les modèles qui commencent pareil, présentés comme proches
