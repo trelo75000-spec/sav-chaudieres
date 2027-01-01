@@ -47,5 +47,5 @@ V (verrouillant), B (bloquant), R (info) ou D (défaut).
 ## Données et confidentialité
 
 Clients, rapports et réglages restent dans le navigateur du téléphone (`localStorage`, clés `dc-…`) : sauvegarder
-régulièrement. Dans l'application installée, l'IA (Claude Opus 5.6) utilise la clé API saisie par le technicien,
+régulièrement. Dans l'application installée, l'IA (Claude Opus 5.6 en mode Précis, Claude Haiku 5.5 en mode Économique) utilise la clé API saisie par le technicien,
 gardée sur le téléphone : ne jamais mettre de clé dans le code.

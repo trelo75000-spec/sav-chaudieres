@@ -7,3 +7,4 @@
 .part{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;max-width:760px}
 .qr{background:#fff;border-radius:12px;overflow:hidden}.qr svg{display:block;width:100%;height:auto}
 @media(max-width:520px){.part{grid-template-columns:minmax(0,1fr)}.qr{max-width:240px;width:100%;margin:auto}}
+.iamode{margin:0 0 14px}.ia .chip2{min-height:44px}

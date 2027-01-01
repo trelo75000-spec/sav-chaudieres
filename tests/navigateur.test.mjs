@@ -75,6 +75,11 @@ test('assistant IA : sans clé, réponse en continu, clé refusée', opt, async 
   await p.fill('#ai_q', 'F.28 au démarrage'); await p.click('#ai_send');
   await p.waitForFunction(() => /Contrôler le gaz\./.test(document.getElementById('chat').lastChild.textContent));
   assert.match(JSON.stringify(corps.messages), /Allumage infructueux/, 'les fiches de l\'application accompagnent la question');
+  assert.equal(corps.model, 'claude-opus-5-6', 'Précis par défaut'); assert.equal(corps.fallbacks, 'default');
+  await p.click('[data-iam=eco]'); await p.fill('#ai_q', 'question simple'); await p.click('#ai_send');
+  await p.waitForFunction(() => document.querySelectorAll('#chat .a').length === 3 && /le gaz\./.test(document.getElementById('chat').lastChild.textContent));
+  assert.equal(corps.model, 'claude-haiku-5-5'); assert.ok(!('fallbacks' in corps));
+  await p.reload(); assert.equal(await p.getAttribute('[data-iam=eco]', 'aria-pressed'), 'true', 'choix gardé');
   refus = true; await p.fill('#ai_q', 'encore'); await p.click('#ai_send');
   await p.waitForFunction(() => /Clé API refusée/.test(document.getElementById('ai_msg').textContent)); assert.deepEqual(p.erreurs, []);
 });

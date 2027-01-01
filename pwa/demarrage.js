@@ -3,12 +3,20 @@
 {
   const CLE = 'dc-ia-cle';
   const lire = () => { try { return localStorage.getItem(CLE) || ''; } catch { return ''; } };
+  // Économique ou Précis : vaut pour toutes les demandes (questions, photos, plaque, rapport)
+  const MODE = 'dc-ia-mode';
+  const TEXTE = {
+    eco: 'Environ 40 fois moins cher, réponses moins poussées. Pour les questions simples et la mise au propre des rapports.',
+    precis: 'Meilleures réponses. Pour les pannes difficiles, les photos et la lecture de plaque.',
+  };
+  let mode = 'precis';
+  try { if (localStorage.getItem(MODE) === 'eco') mode = 'eco'; } catch {}
   const sample = async (demande, options = {}) => {
     const cle = lire();
     if (!cle) throw Object.assign(new Error('no_key'), { code: 'no_key' });
     let m;
     try { m = await import('./ia-locale.js'); } catch { throw Object.assign(new Error('offline'), { code: 'offline' }); }
-    return m.demander(cle, demande, options);
+    return m.demander(cle, demande, { ...options, mode });
   };
   sample.limits = async () => ({ images: { maxCount: 5 } });
   window.claude = { use: async nom => nom === 'sample' ? sample : null };
@@ -16,6 +24,13 @@
   addEventListener('DOMContentLoaded', () => {
     const $ = i => document.getElementById(i);
     const etat = t => { $('ia_kmsg').textContent = t || (lire() ? 'Une clé est enregistrée sur ce téléphone.' : 'Aucune clé enregistrée.'); };
+    const choix = [...document.querySelectorAll('[data-iam]')];
+    const montrer = () => {
+      choix.forEach(b => { const on = b.dataset.iam === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      $('ia_mmsg').textContent = TEXTE[mode];
+    };
+    choix.forEach(b => { b.onclick = () => { mode = b.dataset.iam; try { localStorage.setItem(MODE, mode); } catch {} montrer(); }; });
+    montrer();
     $('ia_reg').open = !lire();
     etat();
     $('ia_save').onclick = () => {

@@ -1,7 +1,11 @@
 // Appels à Claude avec la clé API du technicien, directement depuis son téléphone.
 import Anthropic from '@anthropic-ai/sdk';
 
-const MODELE = 'claude-opus-5-6';
+const MODELES = {
+  // si le modèle décline à tort, un autre modèle répond (option absente sur Haiku)
+  precis: { model: 'claude-opus-5-6', betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' },
+  eco: { model: 'claude-haiku-5-5' },
+};
 const erreur = (code, text = '') => Object.assign(new Error(code), { code, text });
 
 // Réduit la photo et la convertit en JPEG (le téléphone produit souvent des images de 4 Mo et plus)
@@ -25,7 +29,7 @@ function traduire(e, text) {
   return erreur('unknown', text);
 }
 
-export async function demander(apiKey, demande, { images = [], signal, onText } = {}) {
+export async function demander(apiKey, demande, { images = [], signal, onText, mode = 'precis' } = {}) {
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   let messages = typeof demande === 'string' ? [{ role: 'user', content: demande }] : demande;
   let text = '';
@@ -36,11 +40,9 @@ export async function demander(apiKey, demande, { images = [], signal, onText } 
       messages = [...messages.slice(0, -1), { role: 'user', content: [...blocs, { type: 'text', text: fin.content }] }];
     }
     const flux = client.beta.messages.stream({
-      model: MODELE,
+      ...MODELES[mode],
       max_tokens: 64000,
       output_config: { effort: 'medium' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default', // si le modèle décline à tort, un autre modèle répond
       messages,
     }, { signal });
     flux.on('text', t => { text += t; onText?.({ text }); });

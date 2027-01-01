@@ -4,6 +4,8 @@
 <p id="ia_off" class="warn" hidden>L'assistant IA n'est disponible que quand l'application est ouverte dans Claude (lien claude.ai), pas dans le fichier hors ligne.</p><!--/claude-->
 <!--pwa--><p style="max-width:70ch;color:var(--mut)">Claude répond avec les fiches de l'application en appui. L'IA peut se tromper : elle aide à raisonner, la décision et les mesures restent les vôtres.</p>
 <p id="ia_off" hidden></p>
+<div class="iamode"><div class="seg" role="group" aria-label="Qualité des réponses de l'IA"><button type="button" class="chip2" data-iam="eco">Économique</button><button type="button" class="chip2" data-iam="precis">Précis</button></div>
+<p class="note" id="ia_mmsg" role="status" style="margin:6px 0 0"></p></div>
 <details class="plusd sheet calc" id="ia_reg"><summary>Réglages de l'IA</summary>
 <p class="note" style="margin:0">L'application installée utilise votre propre clé API, à créer sur platform.claude.com. Chaque question est facturée sur ce compte. La clé reste sur ce téléphone et n'est envoyée qu'à Anthropic, avec vos questions et vos photos : n'y mettez pas de nom de client. N'entrez pas de clé sur un appareil partagé, et fixez une limite de dépense sur le compte.</p>
 <label>Clé API<input id="ia_key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
