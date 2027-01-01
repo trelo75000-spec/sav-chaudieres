@@ -1,0 +1,76 @@
+<section class="band alt" id="interv" data-v="interv"><div class="in">
+<h2>Intervention</h2>
+<p style="max-width:70ch;color:var(--mut)">Rapport d'intervention avec photos et signature, attestation d'entretien, fiches clients et historique des pannes. Tout reste enregistré sur ce téléphone uniquement : pensez à faire une sauvegarde de temps en temps.</p>
+<div class="seg" role="tablist" aria-label="Rubriques intervention"><button type="button" class="chip2 on" data-seg="rap">Rapport</button><button type="button" class="chip2" data-seg="att">Attestation</button><button type="button" class="chip2" data-seg="cli">Clients</button><button type="button" class="chip2" data-seg="pro">Mon entreprise</button></div>
+
+<div data-sg="rap" class="sheet calc" style="margin-top:14px">
+<h3>Rapport d'intervention</h3>
+<div class="row"><label>Client<select id="r_cli"></select></label><label>Appareil<select id="r_app"></select></label></div>
+<div class="row"><label>Date<input id="r_date" type="date"></label><label>Type<select id="r_type"><option>Dépannage</option><option>Entretien annuel</option><option>Mise en service</option><option>Installation</option><option>Visite de contrôle</option></select></label><label>Code défaut<input id="r_code" type="text" placeholder="F.28, EA, 6A…"></label></div>
+<label>Constat / demande du client<textarea id="r_const" rows="2"></textarea></label>
+<label>Diagnostic<textarea id="r_diag" rows="2"></textarea></label>
+<label>Travaux réalisés<textarea id="r_trav" rows="3"></textarea></label>
+<label>Pièces remplacées (référence, quantité)<textarea id="r_pieces" rows="2"></textarea></label>
+<div class="row"><label>P gaz statique (mbar)<input id="r_pgs" type="number" inputmode="decimal"></label><label>P gaz dynamique (mbar)<input id="r_pgd" type="number" inputmode="decimal"></label><label>CO₂ (%)<input id="r_co2" type="number" inputmode="decimal" step="0.1"></label><label>CO fumées (ppm)<input id="r_cof" type="number" inputmode="decimal"></label><label>CO ambiant (ppm)<input id="r_coa" type="number" inputmode="decimal"></label><label>Pression d'eau (bar)<input id="r_peau" type="number" inputmode="decimal" step="0.1"></label></div>
+<div class="row"><label>Temps passé<input id="r_tps" type="text" placeholder="1 h 30"></label><label>Technicien<input id="r_tech" type="text"></label></div>
+<label>Observations et conseils<textarea id="r_obs" rows="2"></textarea></label><div><button type="button" class="btn" id="r_clean">Mettre au propre avec l'IA</button><span id="r_clean_m" class="note" role="status" style="margin-left:6px"></span></div><p class="note" style="margin:4px 0 0">Touchez le micro d'un champ pour dicter. Si le micro est bloqué dans cette vue, utilisez celui du clavier.</p>
+<label class="filebtn">📷 Ajouter des photos<input id="r_ph" type="file" accept="image/*" multiple></label>
+<div id="r_phs" class="phs"></div>
+<p style="margin:6px 0 0;font-weight:700">Signature du client</p>
+<canvas id="r_sig" class="sig" width="600" height="200" aria-label="Zone de signature du client"></canvas>
+<div><button type="button" class="btn" id="r_sigc">Effacer la signature</button></div>
+<label>Nom du signataire<input id="r_signom" type="text"></label>
+<div><button type="button" class="btn pri" id="r_save">Enregistrer dans l'historique</button><button type="button" class="btn" id="r_pdf">Créer le PDF</button><button type="button" class="btn" id="r_new">Nouveau rapport</button></div>
+<p id="r_msg" class="note" role="status"></p>
+</div>
+
+<div data-sg="att" class="sheet calc" style="margin-top:14px" hidden>
+<h3>Attestation d'entretien</h3>
+<div class="row"><label>Type d'appareil<select id="a_type"><option value="ch">Chaudière gaz (arrêté du 15/09/2009 modifié)</option><option value="pac">Pompe à chaleur 4 à 70 kW (arrêté du 24/07/2020)</option></select></label><label>Client<select id="a_cli"></select></label><label>Appareil<select id="a_app"></select></label></div>
+<div class="row"><label>Date de la visite<input id="a_date" type="date"></label><label>Date du dernier entretien<input id="a_last" type="text" placeholder="si connue"></label><label>Emplacement de l'appareil<input id="a_loc" type="text" placeholder="cuisine, garage…"></label></div>
+<div class="row"><label>Analyseur / instrument (marque et référence)<input id="a_inst" type="text"></label><label>Technicien<input id="a_tech" type="text"></label></div>
+<p style="margin:8px 0 0;font-weight:700">Points vérifiés</p>
+<div id="a_pts" class="pts"></div>
+<div id="a_ch">
+<div class="row"><label>CO ambiant mesuré (ppm)<input id="a_coa" type="number" inputmode="decimal"></label><label>CO fumées (ppm)<input id="a_cof" type="number" inputmode="decimal"></label><label>CO₂ (%)<input id="a_co2" type="number" inputmode="decimal" step="0.1"></label></div>
+<div class="out" id="a_coout"></div>
+<div class="row"><label>Rendement mesuré ou estimé (%)<input id="a_rend" type="number" inputmode="decimal"></label><label>Rendement de référence (%)<input id="a_rref" type="number" inputmode="decimal" placeholder="chaudière condensation de même puissance"></label></div>
+<div class="row"><label>Émissions NOx (mg/kWh ou classe)<input id="a_nox" type="text"></label><label>NOx de référence<input id="a_noxref" type="text"></label><label>Classe énergétique (tableau 12)<input id="a_cls" type="text" placeholder="A, B, C…"></label></div>
+<div class="row"><label>Dimensionnement adapté aux besoins ?<select id="a_dim"><option>Oui</option><option>Non</option><option>Non évalué</option></select></label><label>Réseaux hors volume chauffé isolés ?<select id="a_res"><option>Sans objet</option><option>Oui</option><option>Non</option></select></label><label>Régulation automatique de température ?<select id="a_reg"><option>Oui</option><option>Non</option></select></label></div>
+</div>
+<div id="a_pac" hidden>
+<div class="row"><label>T° unité intérieure (°C)<input id="a_tui" type="text"></label><label>T° unité extérieure (°C)<input id="a_tue" type="text"></label><label>Tension statique / dynamique (V)<input id="a_v" type="text"></label></div>
+<div class="row"><label>Fluide<select id="a_fl"></select></label><label>Charge (kg)<input id="a_kg" type="number" inputmode="decimal" step="0.01"></label><label>Pressions entrée / sortie compresseur<input id="a_pcomp" type="text" placeholder="si manomètres présents"></label></div>
+<div class="out" id="a_eq"></div>
+</div>
+<label>Anomalies constatées et actions<textarea id="a_ano" rows="2"></textarea></label>
+<label>Conseils (bon usage, améliorations, intérêt d'un remplacement)<textarea id="a_cons" rows="3"></textarea></label>
+<div><button type="button" class="btn" id="a_consdef">Insérer des conseils types</button></div>
+<p style="margin:6px 0 0;font-weight:700">Signature du technicien</p>
+<canvas id="a_sig" class="sig" width="600" height="200" aria-label="Zone de signature du technicien"></canvas>
+<div><button type="button" class="btn" id="a_sigc">Effacer la signature</button></div>
+<div><button type="button" class="btn pri" id="a_pdf">Créer l'attestation PDF</button><button type="button" class="btn" id="a_save">Ajouter à l'historique</button></div>
+<p id="a_msg" class="note" role="status"></p>
+<p class="note">L'attestation est remise au client dans les 15 jours suivant la visite (chaudière). Vérifiez les tableaux de rendement, NOx et classe énergétique dans les annexes de l'arrêté.</p>
+</div>
+
+<div data-sg="cli" style="margin-top:14px" hidden>
+<div class="sheet calc"><h3>Clients et appareils</h3>
+<input id="c_q" class="nq" type="search" placeholder="Chercher un client, une ville, un modèle…" aria-label="Chercher un client" style="margin:0">
+<div><button type="button" class="btn pri" id="c_add">Nouveau client</button><button type="button" class="btn" id="c_exp">Sauvegarder (fichier)</button><label class="filebtn" style="display:inline-flex;margin:10px 8px 0 0">Restaurer<input id="c_imp" type="file" accept="application/json,.json"></label></div>
+<p id="c_msg" class="note" role="status"></p>
+</div>
+<div id="c_list" class="grid" style="margin-top:14px"></div>
+</div>
+
+<div data-sg="pro" class="sheet calc" style="margin-top:14px" hidden>
+<h3>Mon entreprise</h3>
+<p class="note" style="margin:0">Repris en en-tête des rapports et attestations.</p>
+<label>Raison sociale<input id="p_nom" type="text"></label>
+<label>Adresse<textarea id="p_adr" rows="2"></textarea></label>
+<div class="row"><label>Téléphone<input id="p_tel" type="text"></label><label>E-mail<input id="p_mail" type="text"></label></div>
+<div class="row"><label>SIRET<input id="p_siret" type="text"></label><label>Qualifications (PGN, PGP, QualiPAC, attestation de capacité…)<input id="p_qual" type="text"></label></div>
+<label>Technicien par défaut<input id="p_tech" type="text"></label>
+<p id="p_msg" class="note" role="status"></p>
+</div>
+</div></section>

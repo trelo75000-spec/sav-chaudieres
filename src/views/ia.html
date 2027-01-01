@@ -1,0 +1,19 @@
+<section class="band ia" id="ia" data-v="ia"><div class="in">
+<h2>Assistant IA</h2>
+<p style="max-width:70ch;color:var(--mut)">Claude répond avec les fiches de l'application en appui. Chaque question utilise votre compte Claude (la première fois, une autorisation est demandée). L'IA peut se tromper : elle aide à raisonner, la décision et les mesures restent les vôtres.</p>
+<p id="ia_off" class="warn" hidden>L'assistant IA n'est disponible que quand l'application est ouverte dans Claude (lien claude.ai), pas dans le fichier hors ligne.</p>
+<div class="grid">
+<article class="sheet"><h3>Réfléchir à une panne</h3>
+<div class="row2"><label>Marque et modèle<input id="ai_m" type="text" placeholder="Ex. Saunier Duval Isotwin Condens 30" autocomplete="off"></label><label>Code affiché<input id="ai_c" type="text" placeholder="Ex. F.28" autocomplete="off"></label></div>
+<div id="chat" class="chat" aria-live="polite"></div>
+<label class="sr" for="ai_q">Votre message</label><textarea id="ai_q" rows="3" placeholder="Décrivez les symptômes et ce que vous avez déjà mesuré : pression gaz, ionisation, CO₂…"></textarea>
+<div><button type="button" class="btn pri" id="ai_send">Envoyer</button><button type="button" class="btn" id="ai_stop" hidden>Arrêter</button><button type="button" class="btn" id="ai_new">Nouvelle conversation</button></div>
+<p class="note" id="ai_msg" style="margin:6px 0 0"></p></article>
+<article class="sheet"><h3>Contrôler la conformité sur photo ou vidéo</h3>
+<p style="margin:0 0 8px;font-size:14px;color:var(--mut)">Photographiez l'installation : chaudière, ventouse ou conduit, raccord gaz, robinet, évacuation des condensats, aération. Pour une vidéo, l'application en extrait quelques images.</p>
+<label class="filebtn">Choisir des photos ou une vidéo<input id="nf_f" type="file" accept="image/jpeg,image/png,image/webp,video/*" multiple></label>
+<div id="nf_prev" class="prev"></div>
+<label>Ce que montrent les images (facultatif)<textarea id="nf_d" rows="2" placeholder="Ex. chaudière cheminée type B11 dans une cuisine, appartement 1975"></textarea></label>
+<div><button type="button" class="btn pri" id="nf_go" disabled>Analyser</button><button type="button" class="btn" id="nf_stop" hidden>Arrêter</button></div>
+<div id="nf_out" class="aiout" aria-live="polite"></div></article>
+</div></div></section>

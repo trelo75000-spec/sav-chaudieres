@@ -1,0 +1,17 @@
+<section class="band" id="diag" data-v="diag"><div class="in">
+<h2>Diagnostic pas à pas</h2>
+<p style="max-width:70ch;color:var(--mut)">Choisissez le symptôme, répondez par oui ou non : chaque étape indique quoi mesurer et les valeurs repères. Les valeurs des notices font toujours foi.</p>
+<div class="warn" style="max-width:780px"><b>Odeur de gaz ou CO :</b> fermer le robinet de gaz, aérer, ne rien allumer ni actionner d'interrupteur, faire sortir les occupants. CO ambiant (arrêté du 15/09/2009) : moins de 10 ppm normal ; 10 à 50 ppm anomalie, contrôler tirage et ventilation ; 50 ppm ou plus danger grave et immédiat, arrêt de l'appareil jusqu'à réparation.</div>
+<div class="tree" id="tree_gaz" style="margin-top:16px"></div>
+<h3 style="margin-top:28px">Valeurs de référence par modèle</h3>
+<p style="max-width:70ch;color:var(--mut);margin-top:0">Relevées dans les notices des fabricants. « Façade démontée / montée » : la valeur CO₂ change selon que le capot est en place.</p>
+<input id="rq" class="nq" type="search" placeholder="Filtrer : Isotwin, Naema, propane…" aria-label="Filtrer les modèles">
+<div class="grid" id="refs"></div>
+<h3 style="margin-top:28px">Repères généraux</h3>
+<div class="grid">
+<article class="sheet"><h3>Pressions gaz d'alimentation</h3><table class="tb"><tr><th>Gaz</th><th>Nominale</th><th>Plage admise (ex. Saunier Duval)</th></tr><tr><td>G20 (gaz naturel H)</td><td>20 mbar</td><td>17 à 25 mbar</td></tr><tr><td>G25 (gaz naturel B)</td><td>25 mbar</td><td>20 à 30 mbar</td></tr><tr><td>G31 (propane)</td><td>37 mbar</td><td>25 à 45 mbar</td></tr></table><p class="note">Mesurer en statique puis en dynamique en Pmax, à l'entrée de la vanne gaz. Une chute de plus de quelques mbar en dynamique signale une conduite, un détendeur ou un compteur sous-dimensionné.</p></article>
+<article class="sheet"><h3>Combustion et ionisation</h3><ul><li>CO dans les fumées : moins de 250 ppm (Saunier Duval, Bosch, elm leblanc).</li><li>Rapport CO/CO₂ : 0,0027 maximum (Isotwin M Condens).</li><li>Ionisation elm leblanc (Egalis iCondens) : 5 µA ou plus brûleur en marche, moins de 2 µA brûleur arrêté.</li><li>Écartement électrode Naema 2 Micro : 4,5 ± 0,5 mm.</li><li>Vase d'expansion : prégonflage ≈ hauteur statique + 0,3 bar, mesuré circuit vidangé.</li></ul></article>
+<article class="sheet"><h3>Sonde CTN 10 kΩ (B = 3977)</h3><div id="ctntab"></div><p class="note">Courbe la plus répandue (10 kΩ à 25 °C). Certaines marques utilisent d'autres courbes : comparez avec la notice avant de conclure.</p></article>
+<article class="sheet"><h3>Vanne gaz : méthode de contrôle</h3><ol><li>Pendant la séquence d'allumage, mesurer la tension aux bornes de chaque bobine. La valeur dépend du modèle de vanne (230 V redressé ou très basse tension) : comparer à la notice ou au schéma électrique.</li><li>Hors tension, connecteur débranché, mesurer la résistance de chaque bobine et comparer à la notice. Résistance infinie : bobine coupée.</li><li>Tension présente, bobines bonnes, pas de gaz au brûleur : vanne à remplacer, puis refaire le réglage CO₂ et sceller la vis.</li><li>Pas de tension : sécurités en série (surchauffe, pressostat, S.P.O.T.T.) ou carte.</li></ol></article>
+</div>
+</div></section>

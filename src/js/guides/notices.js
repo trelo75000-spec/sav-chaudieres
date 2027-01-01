@@ -1,0 +1,8 @@
+const MODELS=__DATA__("notices-par-modele");
+{const BN={sd:'Saunier Duval',elm:'elm leblanc',bosch:'Bosch',fr:'Frisquet',at:'Atlantic'},PXS='https://www.piecesxpress.com/recherche/?q=',e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),L=(u,t,d)=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}${d?`<small>${e(d)}</small>`:''}</a>`;
+X.MODELS=MODELS;const mb=document.getElementById('mb'),mq=document.getElementById('mq'),mel=document.getElementById('models'),mc=document.getElementById('mcount');
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function drawModels(){const b=mb.value,q=norm(mq.value.trim());const list=MODELS.filter(m=>(!b||m[0]===b)&&(!q||norm(BN[m[0]]+' '+m[1]+' '+m[5]+' '+m[4].map(x=>x[0]).join(' ')).includes(q)));
+ mc.textContent=list.length+' modèle'+(list.length>1?'s':'');
+ mel.innerHTML=list.map(([br,n,g,no,ec,q])=>`<article class="sheet brand"><h3>${e(n)}</h3><p style="margin:0 0 8px;color:var(--mut);font-size:14px">${BN[br]} · ${g==='o'?'Ancien modèle / cheminée':'Gamme actuelle ou récente'}</p><p style="margin:8px 0 2px;font-weight:700">📄 Notices</p>${no.map(([t,u,d])=>L(u,t,d)).join('')}<p style="margin:12px 0 2px;font-weight:700">🔧 Vues éclatées et pièces</p>${ec.map(([t,u])=>L(u,t,'Vue éclatée avec repères et références')).join('')}${L(PXS+encodeURIComponent((br==='at'?'Atlantic ':br==='fr'?'Frisquet ':'')+q),'Chercher une autre version chez Pièces Express','Comparer avec la plaque signalétique (référence, n° de série)')}</article>`).join('')||'<p>Aucun modèle trouvé.</p>';}
+mb.addEventListener('change',drawModels);mq.addEventListener('input',drawModels);drawModels();}

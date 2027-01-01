@@ -1,0 +1,54 @@
+<section class="band alt" id="calculs" data-v="calculs"><div class="in">
+<h2>Calculs de terrain</h2>
+<p style="max-width:70ch;color:var(--mut)">Les résultats se mettent à jour pendant la saisie. Ce sont des calculs d'approche pour le diagnostic, pas des valeurs de dimensionnement réglementaire.</p>
+<div class="grid">
+<article class="sheet calc"><h3>Radiateur : puissance nécessaire</h3>
+<p style="margin:0;font-size:14px;color:var(--mut)">Méthode rapide P = G × V × ΔT. À confirmer par un calcul de déperditions pour un remplacement complet.</p>
+<div class="row"><label>Surface (m²)<input id="rd_s" type="number" inputmode="decimal" value="15"></label><label>Hauteur (m)<input id="rd_h" type="number" inputmode="decimal" value="2.5" step="0.1"></label></div>
+<label>Isolation (coefficient G)<select id="rd_g"><option value="0.75">Récente, bien isolée (0,75 W/m³·K)</option><option value="1" selected>Rénovée (1,0)</option><option value="1.4">Ancienne, peu isolée (1,4)</option><option value="1.8">Non isolée (1,8)</option></select></label>
+<div class="row"><label>T° intérieure (°C)<input id="rd_ti" type="number" inputmode="decimal" value="20"></label><label>T° extérieure de base (°C)<input id="rd_te" type="number" inputmode="decimal" value="-7"></label></div>
+<div class="row"><label>Radiateur : P catalogue à ΔT 50 (W)<input id="rd_pn" type="number" inputmode="decimal" value="1500"></label><label>T° départ / retour (°C)<input id="rd_dr" type="text" value="70/55"></label></div>
+<div class="out" id="rd_o"></div>
+<p class="note" style="margin:0">Correction EN 442 : P = P50 × (ΔT/50)<sup>1,3</sup>, ΔT = moyenne départ/retour − T° ambiante.</p></article>
+
+<article class="sheet calc"><h3>Désembouage</h3>
+<div class="row"><label>Puissance installée (kW)<input id="ds_p" type="number" inputmode="decimal" value="20"></label><label>Émetteurs<select id="ds_e"><option value="10">Radiateurs acier/alu (≈ 10 l/kW)</option><option value="14">Radiateurs fonte (≈ 14 l/kW)</option><option value="18">Plancher chauffant (≈ 18 l/kW)</option></select></label></div>
+<div class="row"><label>Ou volume connu (l)<input id="ds_v" type="number" inputmode="decimal" placeholder="facultatif"></label><label>Dosage du produit (% du volume)<input id="ds_d" type="number" inputmode="decimal" value="1" step="0.1"></label></div>
+<div class="out" id="ds_o"></div>
+<p class="note" style="margin:0">Volumes d'eau indicatifs. Suivez le dosage et le temps d'action de la fiche du produit, rincez jusqu'à eau claire, puis ajoutez un inhibiteur et posez un filtre magnétique.</p></article>
+
+<article class="sheet calc"><h3>Courbe de chauffe (loi d'eau)</h3>
+<div class="row"><label>T° extérieure de base (°C)<input id="lc_te" type="number" inputmode="decimal" value="-7"></label><label>T° départ voulue à la base (°C)<input id="lc_td" type="number" inputmode="decimal" value="60"></label><label>T° ambiante voulue (°C)<input id="lc_ti" type="number" inputmode="decimal" value="20"></label></div>
+<label>T° extérieure actuelle (°C)<input id="lc_tx" type="number" inputmode="decimal" value="5"></label>
+<div class="out" id="lc_o"></div>
+<div id="lc_tab"></div>
+<p class="note" style="margin:0">Courbe linéaire simplifiée. Chaque marque numérote ses pentes à sa façon (ex. 1,2 ou 12) : retrouvez la courbe la plus proche dans la notice. Trop froid par grand froid : augmenter la pente ; trop froid en mi-saison : décaler la courbe vers le haut.</p></article>
+
+<article class="sheet calc"><h3>Débit gaz au compteur</h3>
+<p style="margin:0;font-size:14px;color:var(--mut)">Tous les autres appareils coupés, chaudière en Pmax. Relevez le volume passé et le temps.</p>
+<div class="row"><label>Volume relevé (litres)<input id="cg_v" type="number" inputmode="decimal" value="50" min="0"></label><label>Temps (secondes)<input id="cg_t" type="number" inputmode="decimal" value="72" min="1"></label></div>
+<label>Gaz<select id="cg_g"><option value="9.45">G20 gaz naturel (PCI 9,45 kWh/m³)</option><option value="8.13">G25 gaz naturel (PCI 8,13 kWh/m³)</option><option value="24.1">G31 propane gazeux (PCI ≈ 24,1 kWh/m³)</option></select></label>
+<div class="out" id="cg_o"></div>
+<p class="note" style="margin:0">Sans correction de pression ni de température : compter environ ±5 %. Comparez au débit calorifique de la plaque signalétique.</p></article>
+
+<article class="sheet calc"><h3>Combustion : λ, CO₂, CO non dilué</h3>
+<div class="row"><label>O₂ mesuré (%)<input id="cc_o" type="number" inputmode="decimal" value="4.8" step="0.1"></label><label>CO mesuré (ppm)<input id="cc_c" type="number" inputmode="decimal" value="60"></label></div>
+<label>Gaz<select id="cc_g"><option value="11.7">G20 / G25 (CO₂ max 11,7 %)</option><option value="13.7">G31 propane (CO₂ max 13,7 %)</option></select></label>
+<div class="out" id="cc_o2"></div></article>
+
+<article class="sheet calc"><h3>Sonde CTN 10 kΩ</h3>
+<p style="margin:0;font-size:14px;color:var(--mut)">CTN 10 kΩ à 25 °C, B = 3977. Vérifiez la courbe de la marque dans la notice.</p>
+<div class="row"><label>Résistance mesurée (kΩ)<input id="ct_r" type="number" inputmode="decimal" value="5.3" step="0.1"></label><label>Température du tube (°C)<input id="ct_t" type="number" inputmode="decimal" value="40"></label></div>
+<div class="out" id="ct_o"></div></article>
+
+<article class="sheet calc"><h3>Vase d'expansion</h3>
+<div class="row"><label>Volume d'eau installation (L)<input id="cv_v" type="number" inputmode="decimal" value="120"></label><label>Hauteur statique (m)<input id="cv_h" type="number" inputmode="decimal" value="6"></label></div>
+<div class="row"><label>Température maxi<select id="cv_t"><option value="0.0171">60 °C</option><option value="0.0227">70 °C</option><option value="0.0290" selected>80 °C</option><option value="0.0359">90 °C</option></select></label><label>Tarage soupape (bar)<input id="cv_s" type="number" inputmode="decimal" value="3" step="0.5"></label></div>
+<div class="out" id="cv_o"></div>
+<p class="note" style="margin:0">Pré-gonflage = hauteur statique / 10 + 0,3 bar. Pression finale = tarage soupape − 0,5 bar.</p></article>
+
+<article class="sheet calc"><h3>Puissance hydraulique et débit d'eau</h3>
+<div class="row"><label>Débit d'eau (L/h)<input id="cp_q" type="number" inputmode="decimal" value="1000"></label><label>ΔT départ − retour (K)<input id="cp_d" type="number" inputmode="decimal" value="15"></label></div>
+<label>Puissance à transmettre (kW), pour le débit nécessaire<input id="cp_p" type="number" inputmode="decimal" value="24"></label>
+<div class="out" id="cp_o"></div></article>
+</div></div></section>
