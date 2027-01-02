@@ -14,7 +14,9 @@
     "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/archivo": "^6.0.3",
     "@fontsource-variable/inter": "^6.0.3",
+    "@tesseract.js-data/eng": "^1.0.0",
     "esbuild": "^0.28.2",
-    "qrcode-generator": "^2.0.4"
+    "qrcode-generator": "^2.0.4",
+    "tesseract.js": "^7.0.0"
   }
 }

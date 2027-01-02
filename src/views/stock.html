@@ -1,0 +1,11 @@
+<section data-v="stock" hidden><div class="eb"><h2>Stock du camion</h2>
+<div class="sta"><button type="button" class="btn pri" id="st_scan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 9v6M10 9v6M13 9v6M17 9v6"/></svg>Lire une référence avec la caméra</button><label class="btn" for="st_photo">Prendre une photo</label><input type="file" id="st_photo" accept="image/*" capture="environment" class="vh"></div>
+<p id="st_msg" class="note" role="status"></p>
+<div id="st_res" class="sheet" hidden></div>
+<div id="st_bas" class="stb" hidden></div>
+<input id="st_q" class="nq" type="search" placeholder="Nom ou partie de référence" aria-label="Chercher dans le camion ou ajouter une pièce" autocomplete="off">
+<div id="st_p"></div>
+<div id="st_l" class="plist"></div>
+<details class="sheet" id="st_man" style="margin-top:14px"><summary>Ajouter une pièce à la main</summary><div class="cform"><label>Référence<input type="text" id="st_r" autocomplete="off"></label><label>Nom<input type="text" id="st_n" placeholder="Joint, circulateur, sonde…"></label><div class="st2"><label>Quantité<input type="text" inputmode="numeric" id="st_k" value="1"></label><label>Minimum à garder<input type="text" inputmode="numeric" id="st_m" value="1"></label></div><div><button type="button" class="btn pri" id="st_new">Ajouter au camion</button></div></div></details>
+<p class="note">Le stock reste sur ce téléphone. Il est compris dans la sauvegarde des fiches clients (Intervention, Clients).</p></div></section>
+<div id="cam" class="cam" role="dialog" aria-modal="true" aria-label="Lecture de référence" hidden><video id="cam_v" playsinline muted></video><div id="cam_f" class="camf"></div><p id="cam_t" role="status"></p><div class="camb"><button type="button" id="cam_l" aria-pressed="false" hidden>Lampe</button><button type="button" id="cam_p">Photo</button><button type="button" id="cam_x">Fermer</button></div></div>

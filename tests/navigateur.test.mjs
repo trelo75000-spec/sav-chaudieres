@@ -15,7 +15,7 @@ const fr = j => { const d = new Date(); d.setDate(d.getDate() + j); return d.toL
 test('recherche d\'un code et ouverture de toutes les rubriques sans erreur', opt, async () => {
   const p = await ouvrir();
   await p.fill('#e_q', 'F28'); await p.waitForSelector('#e_res details.code');
-  for (const v of ['codes', 'parc', 'outils', 'diag', 'ia', 'interv', 'entretiens', 'mesures', 'pac', 'calculs', 'normes', 'pieces', 'cours', 'procedures', 'methodes', 'notices', 'marque-elm']) {
+  for (const v of ['codes', 'parc', 'outils', 'diag', 'ia', 'interv', 'entretiens', 'mesures', 'pac', 'calculs', 'normes', 'pieces', 'stock', 'cours', 'procedures', 'methodes', 'notices', 'marque-elm']) {
     await p.evaluate(h => { location.hash = h; }, v); await p.waitForTimeout(40);
     const [w, n] = await p.evaluate(() => [document.documentElement.scrollWidth, document.querySelectorAll('[data-v]:not([hidden])').length]);
     assert.ok(n, v + ' vide'); assert.ok(w <= 390, `${v} déborde : ${w}`);
@@ -128,7 +128,7 @@ test('modèles ajoutés : identifiants uniques, recherche par nom et référence
   await p.fill('#e_q', 'ftxm35r'); await p.waitForSelector('#e_res [data-go^="app-"]');
   await p.click('#e_res [data-go^="app-"]'); await p.click('[data-tab=vue]');
   assert.match(await p.getAttribute('#d_c a.lk', 'href'), /nomenclature\.php\?index=\d+/);
-  await p.click('[data-tab=code]'); assert.match(await p.innerText('#d_c'), /Pas de liste de codes vérifiée/);
+  await p.click('[data-tab=code]'); assert.match(await p.innerText('#d_c'), /Codes rattachés par génération/);
   for (const t of ['diag', 'not', 'pie', 'son', 'reg', 'ent']) await p.click(`[data-tab=${t}]`);
   await p.evaluate(() => { location.hash = 'accueil'; }); await p.click('[data-ref]:visible');
   await p.fill('#ref_q', '0010031695'); await p.waitForSelector('#ref_r [data-go]');
@@ -192,4 +192,65 @@ test('explication des pièces : résumé visible, détail à ouvrir, bon organe'
   assert.ok(await p.locator('#d_pl .exr').count());
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390);
   assert.deepEqual(p.erreurs, []);
+});
+
+test('codes des modèles ajoutés : bonne famille, source indiquée, pas de mélange', opt, async () => {
+  const p = await ouvrir();
+  const notices = JSON.parse(readFileSync(new URL('../src/data/codes-notices.json', import.meta.url)));
+  for (const [b, n, y, src, L] of notices) {
+    assert.ok(src.length > 15, n + ' sans source'); assert.ok(['sd', 'dk', 'elm', 'bosch'].includes(b) && ['pac', 'clim', 'cet', 'cb'].includes(y));
+    for (const r of L) { assert.equal(r.length, 4, n + ' ' + r[0]); assert.ok(r[1] && r[3].length && r[3].every(Boolean), n + ' ' + r[0]); assert.doesNotMatch(JSON.stringify(r), /undefined|\$\{/); }
+  }
+  const r = await p.evaluate(() => { const { DEV, codesOf } = window.__X.t, D = Object.values(DEV).filter(d => d.kind === 'n');
+    const c = re => { const d = D.find(d => re.test(d.n)); return [codesOf(d).map(x => x[2]), d.f?.[3], d.f?.[4]]; };
+    return { vrv: c(/^RXYSQ/), split: c(/^FTXM35/), sky: c(/^RZAG/), eau: c(/^EHSX04P30B/), erga: c(/^ERGA04/), bosch: c(/^CL3000i 26/), elm: c(/^AWC 5S/), vieux: c(/^ASY9/), teamao: c(/^Teamao3 08/),
+      sansSource: D.filter(d => d.cx && !d.f[4]).length, double: D.filter(d => d.cx && /^dk|^bosch/.test(d.b) && new Set(d.cx.map(x => x[1] + x[2])).size !== d.cx.length).length }; });
+  assert.ok(r.vrv[0].includes('U6') && !r.split[0].includes('U6'), 'un code VRV ne va pas sur un split');
+  assert.ok(r.split[0].includes('U4') && r.sky[0].includes('UF')); assert.equal(r.split[1], 'g');
+  assert.ok(r.eau[0].includes('E9004 / 7H')); assert.ok(r.erga[0].includes('7H-01')); assert.ok(r.bosch[0].includes('EC 07')); assert.equal(r.bosch[1], 'n');
+  for (const k of ['elm', 'vieux', 'teamao']) assert.equal(r[k][0].length, 0, k + ' : pas de preuve, pas de codes');
+  assert.equal(r.sansSource, 0); assert.equal(r.double, 0); assert.deepEqual(p.erreurs, []);
+});
+
+test('stock du camion : ajout, alerte, liste à racheter, sauvegarde et restauration', opt, async () => {
+  const p = await ouvrir({ permissions: ['clipboard-read', 'clipboard-write'] }); p.setDefaultTimeout(5000);
+  await p.evaluate(() => { location.hash = 'pieces'; }); await p.fill('#pq', '0020084482'); await p.waitForFunction(() => document.querySelector('#plist .r').textContent === '0020084482'); await p.click('#plist [data-cam]');
+  assert.match(await p.innerText('#plist [data-cam]'), /Mon camion : 1/);
+  await p.evaluate(() => { location.hash = 'stock'; });
+  await p.click('.stl summary'); await p.fill('[data-sf=m]', '3'); await p.press('[data-sf=m]', 'Tab');
+  assert.match(await p.innerText('#st_bas'), /2 ×/); assert.match(await p.innerText('.stl'), /Stock bas/);
+  await p.click('#st_env'); await p.waitForFunction(() => /copiée/.test(document.getElementById('st_env').textContent));
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /2 x 0020084482/);
+  await p.click('.stl [data-sa="1"]'); await p.click('.stl [data-sa="1"]'); assert.ok(await p.isHidden('#st_bas'));
+  // Recherche dans la base, puis pièce écrite à la main avec un nom piégé
+  await p.fill('#st_q', '0010036507'); await p.click('[data-sp]');
+  await p.click('#st_man summary'); await p.fill('#st_r', 'X-12'); await p.fill('#st_n', '<img src=x onerror=alert(1)>'); await p.click('#st_new');
+  assert.equal(await p.locator('.stl').count(), 3); assert.equal(await p.locator('.stl img').count(), 0);
+  await p.reload(); assert.equal(await p.locator('.stl').count(), 3, 'gardé après fermeture');
+  await p.evaluate(() => { location.hash = 'interv'; }); await p.click('[data-seg=cli]');
+  const [f] = await Promise.all([p.waitForEvent('download'), p.click('#c_exp')]); const copie = await f.path();
+  assert.equal(JSON.parse(readFileSync(copie)).stock.length, 3);
+  await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(() => { location.hash = 'interv'; }); await p.click('[data-seg=cli]');
+  await p.setInputFiles('#c_imp', copie); await p.waitForFunction(() => /3 pièce\(s\) du camion/.test(document.getElementById('c_msg').textContent));
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('dc-stock')).find(x => x.r === '0020084482').q), 3); assert.deepEqual(p.erreurs, []);
+});
+
+test('texte d\'étiquette : seules les références de la base sont reconnues', opt, async () => {
+  const p = await ouvrir(); const lit = t => p.evaluate(t => { const r = window.__X.lireRefs(t); return [r.pieces.map(p => p[0]), r.autres]; }, t);
+  assert.deepEqual(await lit('SAUNIER DUVAL\nRef. 0020084482\nMade in EU'), [['0020084482'], []]);
+  assert.deepEqual((await lit('O02OO84482'))[0], ['0020084482'], 'O lu à la place de 0');
+  assert.deepEqual((await lit('8 716 760 617 - 0'))[0], ['87167606170'], 'référence écrite en morceaux');
+  assert.deepEqual(await lit('EN 13501 CE 0063 2021\n230 V 50 Hz IP X4D'), [[], []]);
+  assert.deepEqual(await lit('0020999999'), [[], ['0020999999']]);
+});
+
+test('caméra : référence lue en direct sans réseau, refus expliqué', opt, async () => {
+  // Une étiquette dessinée remplace l'image de la caméra ; le moteur de lecture, lui, est le vrai
+  const faux = ok => `navigator.mediaDevices.getUserMedia = async () => { if (!${ok}) throw new DOMException('non', 'NotAllowedError'); const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const g = c.getContext('2d'); setInterval(() => { g.fillStyle = '#fff'; g.fillRect(0, 0, 1280, 720); g.fillStyle = '#000'; g.font = 'bold 34px Arial'; g.fillText('Ref. 0020084482', 500, 320); }, 50); return window.flux = c.captureStream(20); }`;
+  const p = await ouvrir(); await p.evaluate(() => navigator.serviceWorker.ready); await p.context().setOffline(true);
+  await p.evaluate(() => { location.hash = 'stock'; }); await p.evaluate(faux(false)); await p.click('#st_scan');
+  await p.waitForFunction(() => /Caméra refusée/.test(document.getElementById('st_msg').textContent)); assert.ok(await p.isHidden('#cam'));
+  await p.evaluate(faux(true)); await p.click('#st_scan'); await p.waitForSelector('#st_res .stf', { timeout: 30000 });
+  assert.match(await p.innerText('#st_res'), /0020084482/); assert.equal(await p.evaluate(() => window.flux.getTracks().every(t => t.readyState === 'ended')), true, 'caméra éteinte');
+  await p.click('[data-sr="1"]'); assert.match(await p.innerText('.stl'), /0020084482/); assert.deepEqual(p.erreurs, []);
 });

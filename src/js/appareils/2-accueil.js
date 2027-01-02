@@ -22,12 +22,12 @@ el('e_mar').innerHTML=['sd','elm','bosch','fr','at','th','dk'].map(b=>`<button t
 const TYP=[['c','fl','Condensation'],['o','fl','Cheminée, VMC, anciennes'],['pac','pac','Pompes à chaleur'],['clim','cl','Climatisation'],['cet','ce','Chauffe-eau thermo'],['cb','fl','Chauffe-bains gaz']];
 el('e_typ').innerHTML=TYP.map(([k,i,n])=>`<button type="button" class="bt" data-go="type-${k}">${ic(i)}<span>${n}</span></button>`).join('');
 const OUT=[['Dépanner',[['codes','code','Tous les codes défauts','Recherche par marque, gamme et type'],['diag','diag','Diagnostic pas à pas','Par symptôme, avec les valeurs repères'],['ia','ia','Assistant IA','Panne, photos et conformité'],['pac','pac','PAC, clim, hybrides','Codes, diagnostic, mise en service'],['mesures','mes','Mesures passerelle','EMS-ESP et ebusd'],['methodes','met','Méthodes et mesures','Combustion, ionisation, pressions']]],
-['Documents et pièces',[['notices','not','Notices et vues éclatées','Classées par modèle'],['pieces','pie','Correspondance des pièces','Par référence, pièce ou chaudière'],['normes','nor','Normes gaz','Les textes et leurs points clés']]],
+['Documents et pièces',[['notices','not','Notices et vues éclatées','Classées par modèle'],['pieces','pie','Correspondance des pièces','Par référence, pièce ou chaudière'],['stock','cam','Stock du camion','Mes pièces, alerte et lecture par caméra'],['normes','nor','Normes gaz','Les textes et leurs points clés']]],
 ['Entretenir et rédiger',[['entretiens','cal','Entretiens à prévoir','Échéances, relances, rendez-vous'],['procedures','ent','Procédures','Check-list, mise en service, gaz'],['interv','rap','Intervention','Rapport, attestation, clients'],['calculs','calc','Calculs de terrain','Gaz, combustion, vase, radiateur']]],
 ['Se former',[['cours','cou','Cours CAP et Bac Pro','46 leçons avec suivi']]]];
 const tile=([v,i,n,s])=>`<button type="button" class="bt" data-go="${v}">${ic(i)}<span>${n}</span><small>${s}</small></button>`;
 el('o_l').innerHTML=OUT.map(([h,a])=>`<h2>${h}</h2><div class="tb4">${a.map(tile).join('')}</div>`).join('');
-el('e_out').innerHTML=['diag','entretiens','interv','calculs'].map(k=>tile(OUT.flatMap(o=>o[1]).find(t=>t[0]===k))).join('');
+el('e_out').innerHTML=['diag','stock','entretiens','interv'].map(k=>tile(OUT.flatMap(o=>o[1]).find(t=>t[0]===k))).join('');
 function drawVus(){const L=vus.map(i=>DEV[i]).filter(Boolean);el('e_vus').innerHTML=L.length?'<h2>Reprendre</h2>'+dl(L.slice(0,3)):'';el('p_v').innerHTML=L.length?dl(L):'<p class="ei">Les appareils que vous ouvrez apparaîtront ici.</p>';
  const P=parc.map(i=>DEV[i]).filter(Boolean);el('p_l').innerHTML=P.length?dl(P):'<p class="ei">Aucun appareil pour l\'instant. Ouvrez une fiche et touchez « ☆ Mon parc » pour la retrouver ici en un geste.</p>'}
 const matchDev=(L,q)=>{const w=plain(q).split(/\s+/).filter(Boolean);return L.filter(d=>w.every(k=>d.h.includes(k)))};

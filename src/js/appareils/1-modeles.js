@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-const I={cal:'<path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4"/>',mes:'<path d="M3 13h4l3-8 4 14 3-6h4"/>',code:'<path d="M12 3 2 20h20zM12 9v5M12 17v.5"/>',diag:'<path d="M5 3v6a4 4 0 0 0 8 0V3M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="12" r="2"/>',not:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',vue:'<path d="m12 3 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',pie:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/>',son:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM17 6h3M17 10h3"/>',reg:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',ent:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 14l2 2 4-4"/>',calc:'<path d="M5 3h14v18H5zM8 7h8M8 12h.5M12 12h.5M16 12h.5M8 16h.5M12 16h.5M16 16h.5"/>',ia:'<path d="M4 5h16v11H9l-5 4z"/>',nor:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z"/>',cou:'<path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5"/>',rap:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',met:'<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>',pac:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 2-6 4-6M12 12c4 0 6 2 6 4M12 12c0 4-2 6-4 6M12 12c-4 0-6-2-6-4"/>',cl:'<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/>',ce:'<path d="M7 3h10v18H7zM10 21v2M14 21v2M12 8c-2 2.500-2 5 0 5s2-2.500 0-5z"/>',fl:'<path d="M12 22c-4 0-7-3-7-7 0-4 4-6 4-11 3 2 4 4 4 6 1-1 2-2 2-3 3 2 4 5 4 8 0 4-3 7-7 7z"/>'};
+const I={cam:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',cal:'<path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4"/>',mes:'<path d="M3 13h4l3-8 4 14 3-6h4"/>',code:'<path d="M12 3 2 20h20zM12 9v5M12 17v.5"/>',diag:'<path d="M5 3v6a4 4 0 0 0 8 0V3M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="12" r="2"/>',not:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',vue:'<path d="m12 3 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',pie:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/>',son:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM17 6h3M17 10h3"/>',reg:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',ent:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 14l2 2 4-4"/>',calc:'<path d="M5 3h14v18H5zM8 7h8M8 12h.5M12 12h.5M16 12h.5M8 16h.5M12 16h.5M16 16h.5"/>',ia:'<path d="M4 5h16v11H9l-5 4z"/>',nor:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z"/>',cou:'<path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5"/>',rap:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',met:'<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>',pac:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 2-6 4-6M12 12c4 0 6 2 6 4M12 12c0 4-2 6-4 6M12 12c-4 0-6-2-6-4"/>',cl:'<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/>',ce:'<path d="M7 3h10v18H7zM10 21v2M14 21v2M12 8c-2 2.500-2 5 0 5s2-2.500 0-5z"/>',fl:'<path d="M12 22c-4 0-7-3-7-7 0-4 4-6 4-11 3 2 4 4 4 6 1-1 2-2 2-3 3 2 4 5 4 8 0 4-3 7-7 7z"/>'};
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const pl=(n,s)=>n.toLocaleString('fr-FR')+' '+s+(n>1?'s':'');
@@ -124,6 +124,43 @@ const FAM=[
 const NOF=[['fr',/^(?!utm|.*classic)/,'Chaudière d\'avant 2000, à voyants vert et rouge : pas de code à lire.'],['bosch',/^fbo/,'Chaudière au sol fioul : lire d\'abord le voyant du coffret du brûleur.'],['bosch',/^coffret/,'Accessoire de commande, pas une chaudière.'],['sd',/^module harmony/,'Accessoire, pas une chaudière.'],['elm',/^hestea|^cocineo|^elitis/,'Aucune notice de dépannage trouvée pour cet appareil.'],['sd',/^sd \d/,'Modèle d\'avant 1993 : aucune notice avec des codes trouvée.'],['at',/^idra/,'Les fiches « Idra 3224 V / SV et 3228 SV » sont les plus proches, sans confirmation pour cette version.']];
 [...V0,...N0.filter(d=>/^[cov]$/.test(d.y))].forEach(d=>{const n=plain(d.n).replace(/ ?@.*| \(.*| - 77\d+.*| (apres|avant) \d.*| de 19\d\d.*/,'').trim(),f=FAM.find(f=>f[0]===d.b&&f[1].test(n));
  if(f&&(!d.g||/^(themaclassic|themaplus) [cf] 25 e|visio|evolution|^nglm2[34][ -][12678]/.test(n)))d.f=f;else if(!d.g){const w=NOF.find(f=>f[0]===d.b&&f[1].test(n));if(w)d.w=w[2]}});
+/* Codes des modèles ajoutés (PAC, clim, chauffe-eau) : [marque, type, nom, gammes de codes, niveau, source] ; mêmes niveaux que FAM.
+   Plusieurs gammes : la première fait foi, les suivantes complètent les codes absents. */
+const RAD='Splits résidentiels Daikin (guide Après-vente)',A3E='Daikin Altherma 3 R F (unité extérieure)',A3I='Daikin Altherma 3 R F (unité intérieure)',FJ='Clim Atlantic (Fujitsu) : Takao M2 et gammes murales, consoles, gainables',FTX='Clim murale Daikin (FTXF, et splits domestiques de la même génération)';
+const FAMN=[
+ ['dk','clim',/^(ftxf|rxf)\d/,[FTX,RAD],'n','Notice Daikin FTXF, complétée par le guide Après-vente des splits résidentiels'],
+ ['dk','clim',/^(rxys|rxmq|rxmlq)/,['VRV et mini VRV Daikin (guide Après-vente)'],'g','Guide Après-vente Daikin, colonne VRV'],
+ ['dk','clim',/^(ftx|ctx|rx[a-z]{0,3}\d|arx|atx|rks|fvx|cvx|fdx|[2-5]mx)|^(stylish|emura|ururu|perfera|comfora|sensira|multi)/,[FTX,RAD],'g','Codes communs aux splits résidentiels Daikin (notice FTXF et guide Après-vente)'],
+ ['dk','clim',/^(f[bhfadvnuc][a-z]{1,3}\d|rz|az)/,['Sky Air Daikin (guide Après-vente)'],'g','Guide Après-vente Daikin, colonne Sky Air'],
+ ['dk','pac',/^(ehv[hxz]\d\dsu?\d\d[de]|erga)/,[A3E,A3I],'n','Guides de référence Daikin Altherma 3 R F (4P495248 et 4P596806)'],
+ ['dk','pac',/^ehb[hx]\d\d[de]/,[A3E,A3I],'g','Même génération que Altherma 3 R F (ERGA + EHVH)'],
+ ['dk','pac',/^(ehv[hx]0\dsu?\d\dcb|ehb[hx]0\dcb|erlq00)/,['Altherma basse température (ERLQ + EHVH, EHVX, EHBH, EHBX)'],'n','Guide de référence Daikin ERLQ004 à 008 (4P449975-1)'],
+ ['dk','pac',/^(ehv[hxz]1\dsu?\d\dcb|ehb[hx]1\dcb|ehb[hx]\d\dca|er[lh]q01)/,['Altherma basse température (ERLQ + EHVH, EHVX, EHBH, EHBX)'],'g','Même série que ERLQ004 à 008 (versions CB) ; les codes intérieurs figurent aussi dans le guide ERHQ/ERLQ011 à 016'],
+ ['dk','pac',/^ehs[hx]b?\d\dp\d\d(a|ba|bb|b|d)\d?$/,['Altherma ECH2O (EHSH, EHSX et versions B)'],'n','Notices Daikin Altherma ECH2O, séries A, B et D'],
+ ['dk','pac',/^ehs[hx]b?\d\dp\d\dd/,['Altherma ECH2O (EHSH, EHSX et versions B)'],'g','Même gamme que la notice ECH2O série D'],
+ ['at','clim',/^(asyg|aoyg|auxg|auyg|arxg|aryg|agyg|abyg)/,[FJ],'g','Notice Atlantic Takao M2 : codes Fujitsu à 2 caractères de la même génération'],
+ ['at','pac',/extensa (duo )?ai .*r32/,['Alfea Extensa A.I. R32 (régulateur)','Alfea Extensa A.I. R32 / Excellia S (unité extérieure)'],'n','Notice Alféa Extensa A.I. R32'],
+ ['at','pac',/^alfea excellia s( duo)?\+?$/,['Alfea Excellia S / Extensa M (afficheur)','Alfea Extensa A.I. R32 / Excellia S (unité extérieure)'],'n','Notice Alféa Excellia S'],
+ ['at','cet',/^calypso (connecte|vs)/,['Chauffe-eau thermodynamique Atlantic Calypso'],'g','Notice Atlantic Calypso'],
+ ['th','clim',/^niseko/,['Clim murales Atlantic Kazendo / Thermor Niseko (unité intérieure)','Clim murale Thermor Niseko (unité extérieure)'],'g','Notice Thermor Niseko'],
+ ['th','cet',/^aeromax (5|split 3)/,['Chauffe-eau thermodynamique Thermor Aeromax 5 / Aeromax Split 3'],'n','Notices Thermor Aeromax 5 et Aeromax Split 3'],
+ ['sd','cet',/^magna aqua (150|200|270)\/3/,['Chauffe-eau thermodynamique Saunier Duval Magna Aqua 150/3, 200/3, 270/3'],'n','Notice Magna Aqua 0020284997'],
+ ['sd','pac',/^genia ?air (5|8|11|15)(\/| |$)/,['Genia Air 5, 8, 11 et 15 (avant 2020)'],'n'],
+ ['sd','pac',/^genia ?(air|set) tek/,['GeniaAir Tek et GeniaSet Tek'],'n'],
+ ['sd','pac',/^genia ?air split .*-5 os|^genia ?set split/,['Genia Air Split et GeniaAir Max'],'n','Notice Genia Air Split 8000017448'],
+ ['sd','pac',/^genia ?air split ha \d-82/,['Genia Air Split (2024)','Genia Air Split et GeniaAir Max'],'n','Notice Genia Air Split (2024)'],
+ ['sd','pac',/^genia ?air max ha \d+-6 /,['GeniaAir Max','Genia Air Split et GeniaAir Max'],'n','Notice GeniaAir Max'],
+ ['sd','clim',/^sdh1 ?\d+mna/,['VivAir Multi (SDH1-040 à 120 MNA)'],'n'],
+ ['sd','clim',/^sdh1 /,['VivAir Multi (SDH1-040 à 120 MNA)'],'g','Unité intérieure des multi-splits SDH1 : notice VivAir Multi'],
+ ['sd','clim',/^sdhb1/,['VivAir Lite (SDHB1)'],'n'],
+ ['sd','cb',/^opalia(plus)? (f ?1 ?4|f ?17 ?e|c 16)/,['Opalia F 14 E, OpaliaPLUS F 17 E et Opalia C 16 E'],'n'],
+ ['sd','cb',/^opalia f 1[257]\/1/,['Opalia F bas NOx (F 12/1, F 15/1, F 17/1)'],'n'],
+ ['bosch','clim',/^cl[35]000i/,['Climate 3000i et 5000i'],'n'],
+ ['elm','cb',/^(lc1[257] 4 hfp|ondea hydrosmart$)/,['Ondéa Hydrosmart bas NOx LC12, LC15, LC17'],'n'],
+ ['elm','cet',/^ondea pac split/,['Ondéa PAC Split 120, 200 et 300'],'n']];
+{const G={};P0.forEach(d=>G[d.b+d.y+d.n]=d);FAMN.forEach(f=>{f.g=f[3].map(n=>{const g=G[f[0]+f[1]+n];if(!g)throw Error('Gamme de codes inconnue : '+n);return g});const vu=new Set();f.L=f.g.flatMap((g,i)=>{const n=g.codes.filter(r=>!vu.has(r[2]));g.codes.forEach(r=>vu.add(r[2]));return n})});
+N0.forEach(d=>{const n=plain(d.n).replace(/ \((depuis|n°|a partir|\d{4}).*/,'').trim(),f=FAMN.find(f=>f[0]===d.b&&f[1]===d.y&&f[2].test(n));if(f){d.f=[,,,f[4],f[5]||X.PSRC[f[3][0]]];d.cx=f.L}
+ else if(d.b==='fr'&&d.y==='pac')d.w='Aucun tableau de codes dans les notices Frisquet Teamao publiques. Le circulateur a ses propres voyants.'})}
 const ALL=[...G0,...P0,...V0,...N0];
-const codesOf=d=>d.kind==='p'?d.codes:d.f?(d.f[2]?rows.filter(x=>x.b===d.b&&d.f[2](x)):[]):d.kind==='g'?(d.r?rows.filter(x=>x.b===d.b&&d.r[2](x)):[]):d.g?codesOf(d.g):d.kind==='n'?[]:rows.filter(x=>x.b===d.b&&x.m==='d');
+const codesOf=d=>d.cx||(d.kind==='p')?d.cx||d.codes:d.f?(d.f[2]?rows.filter(x=>x.b===d.b&&d.f[2](x)):[]):d.kind==='g'?(d.r?rows.filter(x=>x.b===d.b&&d.r[2](x)):[]):d.g?codesOf(d.g):d.kind==='n'?[]:rows.filter(x=>x.b===d.b&&x.m==='d');
 const partsOf=d=>{const s=new Set((d.kind==='v'?[d]:d.vers||[]).map(v=>v.pi));return s.size?PD.parts.filter(p=>p[3].some(i=>s.has(i))):[]};

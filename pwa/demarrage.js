@@ -19,6 +19,19 @@
     return m.demander(cle, demande, { ...options, mode });
   };
   sample.limits = async () => ({ images: { maxCount: 5 } });
+  // Lecture de texte sur une image, sur le téléphone et sans réseau (voir src/js/stock.js)
+  let lecteur = null;
+  const ouvrirLecteur = async () => {
+    const T = await import('./lecture/tesseract.js'), ici = f => new URL('lecture/' + f, document.baseURI).href;
+    const w = await (T.createWorker || T.default.createWorker)('eng', 1, { workerPath: ici('worker.js'), corePath: ici('moteur.js'), langPath: ici('').replace(/\/$/, ''), workerBlobURL: false, cacheMethod: 'none' });
+    await w.setParameters({ tessedit_char_whitelist: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.-/ ', tessedit_pageseg_mode: '6' });
+    return w;
+  };
+  window.lireTexte = async image => {
+    lecteur ??= ouvrirLecteur().catch(e => { lecteur = null; throw e; });
+    return (await (await lecteur).recognize(image)).data.text;
+  };
+  window.fermerLecteur = async () => { const l = lecteur; lecteur = null; try { await (await l)?.terminate(); } catch {} };
   window.claude = { use: async nom => nom === 'sample' ? sample : null };
 
   addEventListener('DOMContentLoaded', () => {

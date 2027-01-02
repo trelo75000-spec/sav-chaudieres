@@ -26,10 +26,10 @@ function run(){const q=$('pq').value.trim(),b=$('pb').value,c=$('pc').value,m=$(
 function draw(){const n=res.filter(p=>ref.score(p)>1).length;$('pcount').textContent=(n&&n<res.length?n.toLocaleString('fr-FR')+(n>1?' références contiennent':' référence contient')+' « '+$('pq').value.trim()+' », en premier · ':'')+res.length.toLocaleString('fr-FR')+' pièce'+(res.length>1?'s':'')+' sur '+PD.parts.length.toLocaleString('fr-FR')+' · '+PD.models.length+' chaudières';
   $('plist').innerHTML=res.slice(0,lim).map(p=>`<article class="pc"><div class="r">${ref.mark(p)}</div><div class="dsg">${esc(p[1])}</div>${X.explHtml(p)}<div class="note" style="margin:2px 0 0">${esc(PD.cats[p[2]])} · ${[...p.b].map(x=>BN[x]).join(', ')}</div>
 <details><summary>Compatible avec ${p[3].length} chaudière${p[3].length>1?'s':''}</summary><ul>${p[3].map(i=>`<li>${esc(mName(i))}</li>`).join('')}</ul></details>
-<div class="act"><button type="button" class="btn" data-copy="${esc(p[0])}">Copier la référence</button><a class="btn" href="https://www.piecesxpress.com/recherche/?q=${encodeURIComponent(p[0])}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Prix et dispo</a></div></article>`).join('')||'<p>Aucune pièce trouvée. Essayez une partie de la référence ou un autre mot.</p>';
+<div class="act"><button type="button" class="btn" data-copy="${esc(p[0])}">Copier la référence</button><button type="button" class="btn" data-cam="${esc(p[0])}">${X.camTxt(p[0])}</button><a class="btn" href="https://www.piecesxpress.com/recherche/?q=${encodeURIComponent(p[0])}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Prix et dispo</a></div></article>`).join('')||'<p>Aucune pièce trouvée. Essayez une partie de la référence ou un autre mot.</p>';
   $('pmore').hidden=res.length<=lim}
 $('pmore').onclick=()=>{lim+=60;draw()};
 $('plist').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiée ✓'}catch(err){b.textContent=b.dataset.copy}});
 let tq;$('pq').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(run,200)});
 $('pb').addEventListener('change',()=>{fillM();run()});$('pc').addEventListener('change',run);$('pm').addEventListener('change',run);
-fillM();run();
+fillM();run();X.stockDessiner();

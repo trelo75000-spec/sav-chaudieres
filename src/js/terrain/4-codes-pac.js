@@ -1,6 +1,7 @@
 /* ---------- Codes défaut PAC ---------- */
-{const PACC=__DATA__("codes-pac-clim-cet"),PB={sd:'Saunier Duval',at:'Atlantic',th:'Thermor',dk:'Daikin'},PT={pac:'PAC',clim:'Clim',cet:'Chauffe-eau thermo'};
-X.PACC=PACC;const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+/* Familles ajoutées depuis les notices : [marque, gamme, type, source, [[code, sens, cause, contrôles]]]. À la fin : l'ordre fixe les adresses des fiches. */
+{const NOTC=__DATA__("codes-notices"),PACC=[...__DATA__("codes-pac-clim-cet"),...NOTC.flatMap(([b,n,y,,L])=>L.map(r=>[b,n,...r,y]))],PB={elm:'elm leblanc',bosch:'Bosch',sd:'Saunier Duval',at:'Atlantic',th:'Thermor',dk:'Daikin'},PT={pac:'PAC',clim:'Clim',cet:'Chauffe-eau thermo',cb:'Chauffe-bain gaz'};
+X.PACC=PACC;X.PSRC=Object.fromEntries(NOTC.map(f=>[f[1],f[3]]));const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const nc=x=>nz(x).replace(/[.\s]/g,'');
 const ex=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 PACC.forEach(r=>{r.n=nc(r[2]);r.h=nz(r.join(' '))});

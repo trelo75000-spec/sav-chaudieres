@@ -17,12 +17,12 @@ const ORDRE = [
   'codes', 'guides/calculs-combustion', 'guides/normes', 'guides/memoire-ia', 'guides/assistant-ia', 'guides/fiches-mesure', 'guides/notices',
   { bloc: ['terrain', 'intervention', 'suivi'] },
   { bloc: ['cours'] },
-  { bloc: ['explications', 'pieces'] },
+  { bloc: ['explications', 'stock', 'pieces'] },
   'documents',
   { bloc: ['appareils'] },
 ];
 const VUES = ['barre', 'accueil', 'liste', 'appareil', 'parc', 'outils', 'codes', 'codes-recherche', 'codes-2', 'ia', 'normes',
-  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'entretiens', 'mesures', 'pac', 'pieces', 'cours', 'pied', 'onglets'];
+  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'entretiens', 'mesures', 'pac', 'pieces', 'stock', 'cours', 'pied', 'onglets'];
 
 const files = n => fs.existsSync(path.join(root, 'src/js', n + '.js')) ? [n + '.js'] : list('src/js/' + n).map(f => n + '/' + f);
 const source = n => files(n).map(f => `/* ==== ${f} ==== */\n` + read('src/js/' + f)).join('\n');
@@ -61,9 +61,17 @@ if (fs.existsSync(path.join(root, 'pwa/manifest.webmanifest'))) {
   fs.cpSync(path.join(root, 'pwa/icons'), pwa('icons'), { recursive: true });
   for (const n of ['inter', 'archivo']) fs.copyFileSync(path.join(root, `node_modules/@fontsource-variable/${n}/files/${n}-latin-wght-normal.woff2`), pwa(n + '.woff2'));
   await bundle({ entryPoints: [path.join(root, 'pwa/ia-locale.js')], outfile: pwa('ia-locale.js'), bundle: true, format: 'esm', platform: 'browser', minify: true, legalComments: 'none' });
+  // Lecture des références par la caméra, sans réseau : moteur (wasm) et modèle de caractères
+  const nm = f => path.join(root, 'node_modules', f);
+  fs.mkdirSync(pwa('lecture'));
+  fs.copyFileSync(nm('tesseract.js/dist/tesseract.esm.min.js'), pwa('lecture/tesseract.js'));
+  fs.copyFileSync(nm('tesseract.js/dist/worker.min.js'), pwa('lecture/worker.js'));
+  fs.copyFileSync(nm('tesseract.js-core/tesseract-core-simd-lstm.wasm.js'), pwa('lecture/moteur.js'));
+  fs.copyFileSync(nm('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'), pwa('lecture/eng.traineddata.gz'));
   const all = fs.readdirSync(pwa(''), { recursive: true }).map(String).filter(f => fs.statSync(pwa(f)).isFile()).sort();
   const h = createHash('sha256'); all.forEach(f => h.update(f).update(fs.readFileSync(pwa(f))));
-  const sw = read('pwa/sw.js');
-  out('pwa/sw.js', sw.replace('__VERSION__', h.update(sw).digest('hex').slice(0, 12)).replace('__FICHIERS__', JSON.stringify(['./', ...all.filter(f => f !== 'index.html')])));
+  const sw = read('pwa/sw.js'), lec = all.filter(f => f.startsWith('lecture'));
+  const hl = createHash('sha256'); lec.forEach(f => hl.update(fs.readFileSync(pwa(f))));
+  out('pwa/sw.js', sw.replace('__VERSION__', h.update(sw).digest('hex').slice(0, 12)).replace('__FICHIERS__', JSON.stringify(['./', ...all.filter(f => f !== 'index.html' && !lec.includes(f))])).replace('__LECTURE__', hl.digest('hex').slice(0, 12)).replace('__FICHIERS_LECTURE__', JSON.stringify(lec)));
 }
 console.log('dist/ :', fs.readdirSync(path.join(root, 'dist')).join(', '), `(${(page.length / 1e6).toFixed(2)} Mo)`);
