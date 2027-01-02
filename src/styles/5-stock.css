@@ -12,3 +12,7 @@
 .cam p{position:absolute;left:6%;right:6%;top:calc(32% + min(22%,240px) + 14px);margin:0;text-align:center;font:600 17px/1.4 Inter,system-ui,sans-serif}
 .camb{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.camb button{font:600 17px Inter,system-ui,sans-serif;min-height:52px;padding:10px 22px;border-radius:999px;border:1.5px solid #fff;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}.camb button[aria-pressed=true]{background:#fff;color:#000}.cam{overflow:hidden}.camon,.camon body{overflow:hidden}
 #st_res{margin-bottom:12px}#st_res>p{margin-top:0}
+/* ===== Thermostats ===== */
+.eb .st2 label{display:grid;gap:4px;font-weight:600;font-size:15px}.eb .st2 select{width:100%;min-height:48px;margin:0}[data-v=thermostats] .sheet{margin:12px 0}[data-v=thermostats] .sheet h3{margin:0 0 6px}[data-v=thermostats] .sheet ul,[data-v=thermostats] .sheet ol{margin:0;padding-left:20px}[data-v=thermostats] .sheet li{margin:6px 0}#th_d summary{cursor:pointer;min-height:32px;font-weight:600;color:var(--blue)}
+.th h4{margin:14px 0 4px;font:700 16px Archivo,system-ui,sans-serif}.th dl{margin:0}.th dt{font-weight:600;margin-top:8px}.th dd{margin:2px 0 0}.th .note a{overflow-wrap:anywhere}
+details.code.th summary{grid-template-columns:minmax(0,1fr);gap:3px}details.code.th summary>*{grid-column:1;grid-row:auto}[data-v=thermostats] .warn{margin-bottom:14px}

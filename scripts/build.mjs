@@ -18,11 +18,12 @@ const ORDRE = [
   { bloc: ['terrain', 'intervention', 'suivi'] },
   { bloc: ['cours'] },
   { bloc: ['explications', 'stock', 'pieces'] },
+  { bloc: ['thermostats'] },
   'documents',
   { bloc: ['appareils'] },
 ];
 const VUES = ['barre', 'accueil', 'liste', 'appareil', 'parc', 'outils', 'codes', 'codes-recherche', 'codes-2', 'ia', 'normes',
-  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'entretiens', 'mesures', 'pac', 'pieces', 'stock', 'cours', 'pied', 'onglets'];
+  'calculs', 'procedures', 'methodes', 'notices', 'diag', 'interv', 'entretiens', 'mesures', 'pac', 'pieces', 'stock', 'thermostats', 'cours', 'pied', 'onglets'];
 
 const files = n => fs.existsSync(path.join(root, 'src/js', n + '.js')) ? [n + '.js'] : list('src/js/' + n).map(f => n + '/' + f);
 const source = n => files(n).map(f => `/* ==== ${f} ==== */\n` + read('src/js/' + f)).join('\n');

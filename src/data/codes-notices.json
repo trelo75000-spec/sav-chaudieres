@@ -560,7 +560,7 @@
 ["E4","Protection basse pression","Manque de fluide ou vannes fermées",["Ouvrir les vannes","Chercher une fuite"]],
 ["E6","Pas de communication","",["Contrôler le câble de communication"]],
 ["L6","La pompe à chaleur seule n'atteint pas la consigne","Message, pas une panne",["Baisser la consigne","Ou autoriser l'appoint"]],
-["F9","Code lié à la touche i-KNOW","Apprentissage interrompu par une mauvaise manœuvre",["Relire la page i-KNOW de la notice"]]]],
+["F9","Fonction CYCLE activée","Cette fonction se choisit à l'écran mais n'existe pas sur cette installation",["Désactiver la fonction CYCLE sur le module de commande"]]]],
 ["elm","Unités extérieures ODU Split 2 à 15 (elm, Bosch)","pac","Manuel de service ODU Split 6720819021 (2016/01), pages 4 et 5",[
 ["21","Surintensité du module de puissance","Affiché 5600 ou 5601 sur la régulation. Compresseur en défaut ou trop de fluide",["Mesurer les enroulements","Contrôler la charge"]],
 ["22","Courant d'entrée trop fort (plus de 14 A)","Affiché 5602 ou 5603 sur la régulation",["Mesurer tension et intensité","Nettoyer l'échangeur"]],

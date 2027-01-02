@@ -15,7 +15,7 @@ const fr = j => { const d = new Date(); d.setDate(d.getDate() + j); return d.toL
 test('recherche d\'un code et ouverture de toutes les rubriques sans erreur', opt, async () => {
   const p = await ouvrir();
   await p.fill('#e_q', 'F28'); await p.waitForSelector('#e_res details.code');
-  for (const v of ['codes', 'parc', 'outils', 'diag', 'ia', 'interv', 'entretiens', 'mesures', 'pac', 'calculs', 'normes', 'pieces', 'stock', 'cours', 'procedures', 'methodes', 'notices', 'marque-elm']) {
+  for (const v of ['codes', 'parc', 'outils', 'diag', 'ia', 'interv', 'entretiens', 'mesures', 'pac', 'calculs', 'normes', 'pieces', 'stock', 'thermostats', 'cours', 'procedures', 'methodes', 'notices', 'marque-elm']) {
     await p.evaluate(h => { location.hash = h; }, v); await p.waitForTimeout(40);
     const [w, n] = await p.evaluate(() => [document.documentElement.scrollWidth, document.querySelectorAll('[data-v]:not([hidden])').length]);
     assert.ok(n, v + ' vide'); assert.ok(w <= 390, `${v} déborde : ${w}`);
@@ -253,4 +253,19 @@ test('caméra : référence lue en direct sans réseau, refus expliqué', opt, a
   await p.evaluate(faux(true)); await p.click('#st_scan'); await p.waitForSelector('#st_res .stf', { timeout: 30000 });
   assert.match(await p.innerText('#st_res'), /0020084482/); assert.equal(await p.evaluate(() => window.flux.getTracks().every(t => t.readyState === 'ended')), true, 'caméra éteinte');
   await p.click('[data-sr="1"]'); assert.match(await p.innerText('.stl'), /0020084482/); assert.deepEqual(p.erreurs, []);
+});
+
+test('thermostats : marque, recherche, message d\'erreur, sources et fiche appareil', opt, async () => {
+  const p = await ouvrir();
+  const th = JSON.parse(readFileSync(new URL('../src/data/thermostats.json', import.meta.url)));
+  for (const t of th.liste) { assert.equal(t.length, 13, t[0]); assert.ok(t[7] && t[8].length && t[6].length, t[2]); assert.ok(t[11].length && t[11].every(s => /^https:\/\/[^\s]+$/.test(s[1])), t[2] + ' sans source'); }
+  assert.equal(new Set(th.liste.map(t => t[0])).size, th.liste.length); assert.equal(Object.keys(th.marques).length, 7);
+  await p.evaluate(() => { location.hash = 'thermostats'; });
+  await p.fill('#th_q', 'tybox 100'); assert.match(await p.innerText('.th >> nth=0'), /Tybox 100/);
+  await p.click('.th >> nth=0'); assert.match(await p.innerText('.th >> nth=0'), /À confirmer/);
+  await p.fill('#th_q', 'err 10'); assert.equal(await p.locator('.th').count(), 1); assert.match(await p.innerText('.th'), /Navilink/);
+  await p.fill('#th_q', ''); await p.selectOption('#th_b', 'fr'); assert.match(await p.innerText('#th_m'), /satellite/); assert.match(await p.innerText('#th_r'), /Frisquet Connect/); assert.doesNotMatch(await p.innerText('#th_r'), /MiPro|Tybox/);
+  const id = await p.evaluate(() => Object.values(window.__X.t.DEV).find(d => d.b === 'sd' && d.kind === 'v').id);
+  await p.evaluate(i => { location.hash = i; }, id); await p.click('[data-tab=ent]'); await p.click('[data-th-b]');
+  assert.equal(await p.inputValue('#th_b'), 'sd'); assert.match(await p.innerText('.th >> nth=0'), /Saunier Duval/); assert.deepEqual(p.erreurs, []);
 });
