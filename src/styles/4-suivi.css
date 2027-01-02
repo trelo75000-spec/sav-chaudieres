@@ -8,3 +8,9 @@
 .qr{background:#fff;border-radius:12px;overflow:hidden}.qr svg{display:block;width:100%;height:auto}
 @media(max-width:520px){.part{grid-template-columns:minmax(0,1fr)}.qr{max-width:240px;width:100%;margin:auto}}
 .iamode{margin:0 0 14px}.ia .chip2{min-height:44px}
+/* Mémoire de l'assistant : notes et conversations */
+.ial{list-style:none;padding:0!important;margin:8px 0!important;display:grid;gap:10px}
+.ial li{border-top:1px solid var(--line);padding-top:10px;margin:0!important;overflow-wrap:anywhere}
+.ial small{display:block;color:var(--mut);font-size:13px}.ial p{margin:4px 0 0;white-space:pre-wrap;font-size:15px}
+.chat .src{padding:0 4px;font-size:13px;color:var(--mut)}.chat .src a{display:block;padding:6px 0;color:var(--blue);overflow-wrap:anywhere}
+.sheet label.iatu{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink)}.iatu input{width:22px;height:22px;min-height:0;box-shadow:none}

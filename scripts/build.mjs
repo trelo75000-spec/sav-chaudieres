@@ -14,7 +14,7 @@ const list = d => fs.readdirSync(path.join(root, d)).sort();
 // Ordre de chargement. Tous les fichiers partagent la même portée ;
 // { bloc: [...] } isole un groupe dont les noms ($, esc, D...) se répètent ailleurs.
 const ORDRE = [
-  'codes', 'guides/calculs-combustion', 'guides/normes', 'guides/assistant-ia', 'guides/fiches-mesure', 'guides/notices',
+  'codes', 'guides/calculs-combustion', 'guides/normes', 'guides/memoire-ia', 'guides/assistant-ia', 'guides/fiches-mesure', 'guides/notices',
   { bloc: ['terrain', 'intervention', 'suivi'] },
   { bloc: ['cours'] },
   { bloc: ['pieces'] },

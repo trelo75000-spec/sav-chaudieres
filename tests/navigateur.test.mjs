@@ -137,3 +137,44 @@ test('modèles ajoutés : identifiants uniques, recherche par nom et référence
   await p.evaluate(() => { location.hash = 'type-cb'; }); await p.fill('#l_q', 'opalia'); await p.waitForFunction(() => /Opalia/.test(document.getElementById('l_l').textContent));
   assert.deepEqual(p.erreurs, []);
 });
+
+test('assistant personnel : nom, note réutilisée, conversation reprise, sauvegarde', opt, async () => {
+  const p = await ouvrir({ serviceWorkers: 'block' }); p.setDefaultTimeout(5000);
+  await p.evaluate(() => { localStorage.setItem('dc-ia-cle', 'sk-ant-essai-0123456789'); location.hash = 'ia'; });
+  const corps = []; const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  await p.route('https://api.anthropic.com/**', r => {
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 200, headers: cors });
+    const c = r.request().postDataJSON(); corps.push(c);
+    const ev = [{ type: 'message_start', message: { id: 'm', type: 'message', role: 'assistant', model: c.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } } }, { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } }, { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Réponse ' + corps.length } }, { type: 'content_block_stop', index: 0 }, { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage: { output_tokens: 1 } }, { type: 'message_stop' }];
+    return r.fulfill({ status: 200, headers: cors, contentType: 'text/event-stream', body: ev.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join('') });
+  });
+  const demander = async q => { const n = corps.length + 1; await p.fill('#ai_q', q); await p.click('#ai_send'); await p.waitForFunction(n => !document.getElementById('ai_send').disabled && document.getElementById('chat').textContent.includes('Réponse ' + n), n); };
+  await p.fill('#ip_nom', 'Léo <i>'); await p.check('#ip_tu'); assert.equal(await p.innerText('#ia_titre'), 'Léo <i>');
+  await p.fill('#ex_m', 'Isotwin Condens'); await p.fill('#ex_c', 'F.28'); await p.click('#ex_ok'); assert.match(await p.innerText('#ex_msg'), /résolu/);
+  await p.fill('#ex_r', 'siphon bouché <b>'); await p.click('#ex_ok'); assert.match(await p.innerText('#ex_n'), /1/);
+  await p.reload(); assert.equal(await p.innerText('#ia_titre'), 'Léo <i>');
+  await p.fill('#ai_m', 'Saunier Duval Isotwin Condens'); await demander('F.28, faut-il changer l\'électrode ?');
+  let m = corps[0].messages; assert.match(m[0].content, /shunter[\s\S]*Léo[\s\S]*Tutoie/);
+  for (const r of [/siphon bouché <b>/, /Allumage infructueux/, /Pièces du catalogue[\s\S]*lectrode/, /Notices disponibles/]) assert.match(m[1].content, r);
+  assert.match(await p.innerText('#chat .src'), /1 note personnelle, \d+ pièces/); assert.ok(await p.locator('#chat .src a').count());
+  await demander('toujours F.28'); m = corps[1].messages; assert.ok(!/siphon bouché/.test(m.at(-1).content), 'note envoyée une seule fois');
+  assert.ok(m.every(x => Object.keys(x).join() === 'role,content'));
+  // Après rechargement, la conversation reprend avec son contexte
+  await p.reload(); await p.click('#co summary'); assert.equal(await p.locator('#co_l li').count(), 1); await p.click('[data-co=lire]');
+  assert.equal(await p.inputValue('#ai_m'), 'Saunier Duval Isotwin Condens'); assert.equal(await p.locator('#chat .u').count(), 2);
+  await demander('et ensuite ?'); assert.match(JSON.stringify(corps[2].messages), /Réponse 1[\s\S]*Réponse 2[\s\S]*et ensuite/);
+  await p.click('#ai_noter'); assert.match(await p.inputValue('#ex_s'), /^F\.28/); await p.click('#ex_non');
+  await p.click('#ai_new'); await demander('autre sujet'); assert.equal(corps[3].messages.length, 2); assert.equal(await p.locator('#co_l li').count(), 2);
+  // Sauvegarde puis restauration sur un téléphone vide
+  await p.evaluate(() => { location.hash = 'interv'; }); await p.click('[data-seg=cli]');
+  const [f] = await Promise.all([p.waitForEvent('download'), p.click('#c_exp')]); const txt = readFileSync(await f.path(), 'utf8'); assert.ok(!/sk-ant/.test(txt));
+  const p2 = await ouvrir(); await p2.evaluate(() => { location.hash = 'interv'; }); await p2.click('[data-seg=cli]');
+  await p2.setInputFiles('#c_imp', { name: 's.json', mimeType: 'application/json', buffer: Buffer.from(txt) });
+  await p2.waitForFunction(() => /1 note/.test(document.getElementById('c_msg').textContent));
+  await p2.evaluate(() => { location.hash = 'ia'; }); assert.equal(await p2.innerText('#ia_titre'), 'Léo <i>');
+  // Suppression
+  await p.evaluate(() => { location.hash = 'ia'; }); await p.evaluate(() => { document.getElementById('co').open = true; }); await p.click('#co_del'); await p.click('#co_del');
+  assert.equal(await p.evaluate(() => localStorage.getItem('dc-ia-conv')), '[]');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390);
+  assert.deepEqual([...p.erreurs, ...p2.erreurs], []);
+});

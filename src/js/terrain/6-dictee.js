@@ -1,7 +1,7 @@
 /* ---------- Dictée vocale ---------- */
 {const $=i=>document.getElementById(i);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const IDS=['r_const','r_diag','r_trav','r_pieces','r_obs','a_ano','a_cons','ai_q','nf_d'];
+const IDS=['r_const','r_diag','r_trav','r_pieces','r_obs','a_ano','a_cons','ai_q','nf_d','ex_s','ex_r','ip_cons'];
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 let rec=null,cur=null,base='';
 function tip(el,msg){let n=el.parentElement.querySelector('.mictip');if(!n){n=document.createElement('small');n.className='mictip';el.parentElement.append(n)}n.textContent=msg;clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),9000)}

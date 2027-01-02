@@ -50,6 +50,13 @@ Clients, rapports et réglages restent dans le navigateur du téléphone (`local
 régulièrement. Dans l'application installée, l'IA (Claude Opus 5.6 en mode Précis, Claude Haiku 5.5 en mode Économique) utilise la clé API saisie par le technicien,
 gardée sur le téléphone : ne jamais mettre de clé dans le code.
 
+## Assistant personnel
+
+Dans la rubrique IA, le technicien donne un nom, un style et des consignes à l'assistant, et note ses pannes résolues.
+`src/js/guides/memoire-ia.js` choisit ce qui accompagne chaque question : fiches, notes proches, pièces du modèle,
+notices. Seuls ces éléments partent à l'IA. Notes et préférences suivent Intervention > Clients > Sauvegarder ; les
+30 dernières conversations restent sur l'appareil.
+
 ## Modèles sans liste de pièces
 
 `src/data/modeles-complement.json` complète la liste des appareils : nom, références et lien vers la vue éclatée (Pièces Express) ou la page du fabricant. Les listes de pièces ne sont pas recopiées. Pour mettre à jour :

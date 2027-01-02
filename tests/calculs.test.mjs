@@ -46,3 +46,29 @@ test('ebusd : température, pression et code défaut', () => {
   assert.equal(r.dep, 38.5); assert.equal(r.pre, 0.42); assert.deepEqual(r.codes, ['F.22']);
   assert.ok(!lirePasserelle('bonjour = oui').ok); assert.throws(() => lirePasserelle('{"a":'));
 });
+
+const ia = charge('guides/memoire-ia.js', 'iaNotes,iaModeles,iaPieces,iaNotices,iaPreferences');
+const lot = n => JSON.parse(fs.readFileSync(new URL(`../src/data/${n}.json`, import.meta.url)));
+test('assistant : notes de terrain retrouvées par code, gamme ou symptôme', () => {
+  const N = [{ id: 1, m: 'Isotwin Condens', c: 'F.28', s: '', r: 'bloc gaz' }, { id: 2, m: 'Hydromotrix', c: '', s: 'claquement au démarrage', r: 'brûleur encrassé' }, { id: 3, m: 'Condens 7000i', c: '227', s: '', r: 'électrode' }];
+  const t = (q, max) => ia.iaNotes(N, q, max).map(n => n.id);
+  assert.deepEqual(t({ texte: 'j\'ai un F028 qui revient' }), [1]);
+  assert.deepEqual(t({ texte: 'f 28 ce matin' }), [1]);
+  assert.deepEqual(t({ code: '227' }), [3]);
+  assert.deepEqual(t({ modele: 'Frisquet Hydromotrix 23', texte: 'bruit' }), [2]);
+  assert.deepEqual(t({ texte: 'un claquement, brûleur sale ?' }), [2]);
+  assert.deepEqual(t({ modele: 'Naema 2 Condens', texte: 'bonjour, la chaudière Saunier Duval est en panne' }), []);
+});
+test('assistant : pièces du bon modèle seulement, ou par référence', () => {
+  const PD = lot('pieces'); PD.parts.forEach(p => { p.r = p[0].toLowerCase().replace(/[\s.\-/]/g, ''); });
+  const L = ia.iaPieces(PD, { modele: 'Saunier Duval Isotwin Condens', texte: 'quelle électrode ?' });
+  assert.ok(L.length); assert.ok(L.every(p => p.mod.every(m => /isotwin/i.test(m)))); assert.match(L[0].nom, /[ée]lectrode/i);
+  assert.ok(ia.iaPieces(PD, { modele: 'Isotwin Condens', texte: 'F.28, changer l\'électrode ?' }).length, 'F.28 n\'est pas un modèle 28');
+  assert.ok(ia.iaPieces(PD, { texte: 'F.28 sur une isotwin, quelle électrode ?' }).length);
+  assert.equal(ia.iaPieces(PD, { texte: 'référence 0020084482 ?' })[0].ref, '0020084482');
+  assert.deepEqual(ia.iaPieces(PD, { texte: 'quelle électrode pour une chaudière à condensation ?' }), []);
+  assert.match(ia.iaNotices(lot('notices-par-modele'), { modele: 'Hydroconfort condensation' })[0][1], /^Hydroconfort/);
+});
+test('assistant : les préférences restent sous les règles de sécurité', () => {
+  assert.equal(ia.iaPreferences({}), ''); assert.match(ia.iaPreferences({ nom: 'Léo', ton: 'court' }), /jamais les règles de sécurité[\s\S]*Léo[\s\S]*très courtes/);
+});

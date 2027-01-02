@@ -1,5 +1,5 @@
 <section class="band ia" id="ia" data-v="ia"><div class="in">
-<h2>Assistant IA</h2>
+<h2 id="ia_titre">Assistant IA</h2>
 <!--claude--><p style="max-width:70ch;color:var(--mut)">Claude répond avec les fiches de l'application en appui. Chaque question utilise votre compte Claude (la première fois, une autorisation est demandée). L'IA peut se tromper : elle aide à raisonner, la décision et les mesures restent les vôtres.</p>
 <p id="ia_off" class="warn" hidden>L'assistant IA n'est disponible que quand l'application est ouverte dans Claude (lien claude.ai), pas dans le fichier hors ligne.</p><!--/claude-->
 <!--pwa--><p style="max-width:70ch;color:var(--mut)">Claude répond avec les fiches de l'application en appui. L'IA peut se tromper : elle aide à raisonner, la décision et les mesures restent les vôtres.</p>
@@ -7,7 +7,7 @@
 <div class="iamode"><div class="seg" role="group" aria-label="Qualité des réponses de l'IA"><button type="button" class="chip2" data-iam="eco">Économique</button><button type="button" class="chip2" data-iam="precis">Précis</button></div>
 <p class="note" id="ia_mmsg" role="status" style="margin:6px 0 0"></p></div>
 <details class="plusd sheet calc" id="ia_reg"><summary>Réglages de l'IA</summary>
-<p class="note" style="margin:0">L'application installée utilise votre propre clé API, à créer sur platform.claude.com. Chaque question est facturée sur ce compte. La clé reste sur ce téléphone et n'est envoyée qu'à Anthropic, avec vos questions et vos photos : n'y mettez pas de nom de client. N'entrez pas de clé sur un appareil partagé, et fixez une limite de dépense sur le compte.</p>
+<p class="note" style="margin:0">L'application installée utilise votre propre clé API, à créer sur platform.claude.com. Chaque question est facturée sur ce compte. La clé reste sur ce téléphone et n'est envoyée qu'à Anthropic, avec vos questions, vos photos, vos consignes et vos notes de terrain utiles à la question : n'y mettez pas de nom de client. N'entrez pas de clé sur un appareil partagé, et fixez une limite de dépense sur le compte.</p>
 <label>Clé API<input id="ia_key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
 <div><button type="button" class="btn pri" id="ia_save">Enregistrer la clé</button><button type="button" class="btn" id="ia_del">Supprimer la clé</button></div>
 <p class="note" id="ia_kmsg" role="status" style="margin:0"></p></details><!--/pwa-->
@@ -16,8 +16,28 @@
 <div class="row2"><label>Marque et modèle<input id="ai_m" type="text" placeholder="Ex. Saunier Duval Isotwin Condens 30" autocomplete="off"></label><label>Code affiché<input id="ai_c" type="text" placeholder="Ex. F.28" autocomplete="off"></label></div>
 <div id="chat" class="chat" aria-live="polite"></div>
 <label class="sr" for="ai_q">Votre message</label><textarea id="ai_q" rows="3" placeholder="Décrivez les symptômes et ce que vous avez déjà mesuré : pression gaz, ionisation, CO₂…"></textarea>
-<div><button type="button" class="btn pri" id="ai_send">Envoyer</button><button type="button" class="btn" id="ai_stop" hidden>Arrêter</button><button type="button" class="btn" id="ai_new">Nouvelle conversation</button></div>
-<p class="note" id="ai_msg" style="margin:6px 0 0"></p></article>
+<div><button type="button" class="btn pri" id="ai_send">Envoyer</button><button type="button" class="btn" id="ai_stop" hidden>Arrêter</button><button type="button" class="btn" id="ai_new">Nouvelle conversation</button><button type="button" class="btn" id="ai_noter" hidden>Noter la solution</button></div>
+<p class="note" id="ai_msg" style="margin:6px 0 0"></p>
+<details class="plusd" id="co"><summary>Conversations gardées <span id="co_n"></span></summary>
+<p class="note" style="margin:0">Les 30 dernières, sur cet appareil seulement.</p>
+<ul class="ial" id="co_l"></ul><button type="button" class="btn" id="co_del" hidden>Tout effacer</button></details></article>
+<article class="sheet"><h3>Mon expérience <span id="ex_n"></span></h3>
+<p style="margin:0 0 8px;font-size:14px;color:var(--mut)">Notez vos pannes résolues : l'assistant les ressort quand un cas semblable se présente. Pas de nom ni d'adresse de client ici, ces notes sont envoyées à l'IA.</p>
+<div class="calc"><div class="row2"><label>Marque et modèle<input id="ex_m" type="text" placeholder="Ex. Isotwin Condens" autocomplete="off"></label><label>Code<input id="ex_c" type="text" placeholder="Ex. F.28" autocomplete="off"></label></div>
+<label>Symptôme (facultatif)<textarea id="ex_s" rows="2" maxlength="600" placeholder="Ex. ne démarre pas le matin à froid"></textarea></label>
+<label>Ce qui a résolu la panne<textarea id="ex_r" rows="2" maxlength="1000" placeholder="Ex. siphon de condensats bouché, nettoyé"></textarea></label></div>
+<div><button type="button" class="btn pri" id="ex_ok">Ajouter la note</button><button type="button" class="btn" id="ex_non" hidden>Annuler</button></div>
+<p class="note" id="ex_msg" role="status" style="margin:6px 0 0"></p>
+<details class="plusd"><summary>Voir mes notes</summary><label class="sr" for="ex_q">Chercher dans mes notes</label><input id="ex_q" type="text" placeholder="Chercher dans mes notes" autocomplete="off">
+<ul class="ial" id="ex_l"></ul><p class="note" style="margin:8px 0 0">Ces notes sont comprises dans Intervention &gt; Clients &gt; Sauvegarder.</p></details></article>
+<article class="sheet"><h3>Personnaliser mon assistant</h3><div class="calc">
+<label>Son nom<input id="ip_nom" type="text" maxlength="40" placeholder="Assistant IA" autocomplete="off"></label>
+<label>Style de réponse<select id="ip_ton"><option value="normal">Normal</option><option value="court">Très court</option><option value="detail">Détaillé, avec explications</option></select></label>
+<label class="iatu"><input id="ip_tu" type="checkbox"> Il me tutoie</label>
+<label>Mes marques et mon matériel habituels<input id="ip_marques" type="text" maxlength="300" placeholder="Ex. Saunier Duval, Frisquet ; analyseur de combustion" autocomplete="off"></label>
+<label>Mes consignes<textarea id="ip_cons" rows="3" maxlength="1500" placeholder="Ex. commence toujours par les contrôles sans démontage"></textarea></label></div>
+<p class="note" id="ip_msg" role="status" style="margin:6px 0 0"></p>
+<p class="note" style="margin:6px 0 0">Les règles de sécurité gaz restent toujours actives.</p></article>
 <article class="sheet"><h3>Contrôler la conformité sur photo ou vidéo</h3>
 <p style="margin:0 0 8px;font-size:14px;color:var(--mut)">Photographiez l'installation : chaudière, ventouse ou conduit, raccord gaz, robinet, évacuation des condensats, aération. Pour une vidéo, l'application en extrait quelques images.</p>
 <label class="filebtn">Choisir des photos ou une vidéo<input id="nf_f" type="file" accept="image/jpeg,image/png,image/webp,video/*" multiple></label>
