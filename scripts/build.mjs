@@ -17,7 +17,7 @@ const ORDRE = [
   'codes', 'guides/calculs-combustion', 'guides/normes', 'guides/memoire-ia', 'guides/assistant-ia', 'guides/fiches-mesure', 'guides/notices',
   { bloc: ['terrain', 'intervention', 'suivi'] },
   { bloc: ['cours'] },
-  { bloc: ['pieces'] },
+  { bloc: ['explications', 'pieces'] },
   'documents',
   { bloc: ['appareils'] },
 ];

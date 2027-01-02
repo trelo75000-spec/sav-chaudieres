@@ -67,3 +67,7 @@ node scripts/modeles-complement.mjs nom.xml
 ```
 
 Les gammes officielles sont dans `scripts/gammes-officielles.json`, relevées à la main.
+
+## Explication des pièces
+
+`src/data/pieces-explications.json` contient une fiche par type de pièce (résumé, rôle, pannes, contrôle, précautions). `src/js/explications.js` choisit la fiche d'après la désignation ; l'ordre des fiches compte. Une pièce au nom incompréhensible n'a pas d'explication.

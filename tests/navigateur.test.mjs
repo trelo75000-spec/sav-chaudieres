@@ -178,3 +178,18 @@ test('assistant personnel : nom, note réutilisée, conversation reprise, sauveg
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390);
   assert.deepEqual([...p.erreurs, ...p2.erreurs], []);
 });
+
+test('explication des pièces : résumé visible, détail à ouvrir, bon organe', opt, async () => {
+  const p = await ouvrir(); p.setDefaultTimeout(5000); await p.evaluate(() => { location.hash = 'pieces'; });
+  await p.fill('#pq', 'vase expansion 8l'); await p.waitForTimeout(300);
+  const c = p.locator('#plist .pc', { has: p.locator('.dsg', { hasText: /^Vase/ }) }).first();
+  assert.match(await c.locator('.exr').innerText(), /volume de l'eau/);
+  assert.equal(await c.getByText('Signes de panne').isVisible(), false);
+  await c.getByText('Explication détaillée').click();
+  for (const t of ['Rôle', 'Signes de panne', 'Contrôle', 'Précautions']) assert.ok(await c.getByText(t, { exact: true }).isVisible(), t);
+  await p.evaluate(() => { location.hash = 'marque-sd'; });
+  await p.evaluate(() => document.querySelector('[data-go^="app-v"]').click()); await p.click('[data-tab=pie]');
+  assert.ok(await p.locator('#d_pl .exr').count());
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390);
+  assert.deepEqual(p.erreurs, []);
+});

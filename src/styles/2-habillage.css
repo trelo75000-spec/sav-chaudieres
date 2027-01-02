@@ -119,3 +119,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .micb.on{background:var(--bad);border-color:var(--bad);color:#fff;animation:micp 1.2s ease-in-out infinite}
 @keyframes micp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 25%,transparent)}}
 .mictip{display:block;color:var(--bad);font-size:13px;margin-top:4px}
+
+/* Explication des pièces */
+.exr{margin:6px 0 4px;font-size:15px;line-height:1.45}.exr span{color:var(--mut)}.exn{color:var(--mut)}
+.exd h4{margin:8px 0 4px}.exd dl{margin:0}.exd dt{font-weight:700;margin-top:8px}.exd dd{margin:2px 0 0;line-height:1.5}
